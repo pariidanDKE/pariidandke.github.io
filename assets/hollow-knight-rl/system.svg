@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 784 282" width="784" height="282" role="img" aria-label="The setup. The game is reached two ways: a simulator that rebuilds its rules and runs many times faster, and the real game with a mod that steps it one frame at a time and exposes its exact state. Two agents: a specialist that reads the full game state, trains in the simulator and is tested in the real game; and a generalist, NitroGen, that reads only the screen. Planned: the specialist's winning fights become training data for the generalist.">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#9b9794" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#f2a93b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+      .box { fill: #fff; stroke: #d9d8d5; stroke-width: 1.25; }
+      .t { font-size: 13.5px; font-weight: 500; fill: #262626; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #6b6866; text-anchor: middle; }
+      .h { font-size: 11.5px; fill: #6b6866; }
+      .note { font-size: 11.5px; fill: #6b6866; }
+      .flow { fill: none; stroke: #9b9794; stroke-width: 1.5; marker-end: url(#arr); }
+    </style>
+  </defs>
+  <rect x="-12" y="-12" width="784" height="282" fill="#fff"/>
+
+  <text x="0" y="10" class="h">The game, two ways</text>
+  <text x="470" y="10" class="h">Two agents</text>
+
+  <rect class="box" x="0" y="28" width="250" height="80" rx="10"/>
+  <text x="125" y="58" class="t">Simulator</text>
+  <text x="125" y="77" class="s">the game’s rules, rebuilt</text>
+  <text x="125" y="93" class="s">many times faster</text>
+
+  <rect class="box" x="0" y="178" width="250" height="80" rx="10"/>
+  <text x="125" y="208" class="t">Real game + mod</text>
+  <text x="125" y="227" class="s">one frame at a time</text>
+  <text x="125" y="243" class="s">exact state, down to the boss’s move</text>
+
+  <rect class="box" x="470" y="28" width="290" height="80" rx="10"/>
+  <text x="615" y="58" class="t">Specialist</text>
+  <text x="615" y="77" class="s">reads the full game state</text>
+  <text x="615" y="93" class="s">attention over objects, memory, PPO</text>
+
+  <rect class="box" x="470" y="178" width="290" height="80" rx="10"/>
+  <text x="615" y="208" class="t">Generalist · NitroGen</text>
+  <text x="615" y="227" class="s">reads only the screen</text>
+  <text x="615" y="243" class="s">pretrained on gameplay video</text>
+
+  <path class="flow" d="M254 68 H466"/>
+  <text x="360" y="59" class="note" style="text-anchor:middle">trains here</text>
+
+  <path class="flow" d="M254 218 H466"/>
+  <text x="360" y="209" class="note" style="text-anchor:middle">plays from the screen</text>
+
+  <path class="flow" d="M150 174 V143 H530 V112"/>
+  <text x="340" y="135" class="note" style="text-anchor:middle">and is tested here</text>
+
+  <path d="M640 112 V174" fill="none" stroke="#f2a93b" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round" marker-end="url(#arrA)"/>
+  <text x="652" y="139" class="note" style="fill:#a8700f">planned: distill</text>
+  <text x="652" y="154" class="note" style="fill:#a8700f">its winning fights</text>
+</svg>

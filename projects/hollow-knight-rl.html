@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hollow Knight RL · Dan Parii</title>
+  <meta name="description" content="Exploring reinforcement learning on Hollow Knight boss fights, with a specialist that sees everything and a generalist that only sees the screen." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Hollow Knight RL · Dan Parii" />
+  <meta property="og:description" content="Exploring reinforcement learning on Hollow Knight boss fights, with a specialist that sees everything and a generalist that only sees the screen." />
+  <meta property="og:image" content="https://pariidandke.github.io/assets/og.png" />
+  <meta property="og:url" content="https://pariidandke.github.io/projects/hollow-knight-rl.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hollow Knight RL · Dan Parii" />
+  <meta name="twitter:description" content="Exploring reinforcement learning on Hollow Knight boss fights, with a specialist that sees everything and a generalist that only sees the screen." />
+  <meta name="twitter:image" content="https://pariidandke.github.io/assets/og.png" />
+  <link rel="stylesheet" href="../style.css" />
+  <script>document.documentElement.className = 'js';</script>
+  <script src="../assets/lattice.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="wordmark" href="../index.html">Dan Parii</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#publications">Publications</a>
+    <a href="../index.html#projects" aria-current="page">Projects</a>
+    <a href="../about.html">About</a>
+  </nav>
+</header>
+
+<main>
+
+  <header class="post-head">
+    <span class="glyph" data-glyph="hollow-knight-rl"></span>
+    <h1>Hollow Knight RL</h1>
+    <span class="badge">Work in progress</span>
+    <p class="post-meta">Exploring reinforcement learning on Hollow Knight boss fights, with a specialist that sees everything and a generalist that only sees the screen.</p>
+    <p class="post-tags"><span>Reinforcement Learning</span> · <span>PPO</span> · <span>Policy Distillation</span> · <span>Simulation</span> · <span>Game Modding</span></p>
+  </header>
+
+  <figure class="wide diagram">
+    <img src="../assets/hollow-knight-rl/system.svg" alt="The setup. The game is reached two ways: a simulator that rebuilds its rules and runs many times faster, and the real game with a mod that steps it one frame at a time and exposes its exact state. Two agents: a specialist that reads the full game state, trains in the simulator and is tested in the real game; and a generalist, NitroGen, that reads only the screen. Planned: the specialist's winning fights become training data for the generalist." width="784" height="282" />
+    <figcaption>The same fights, reached two ways and played by two very different agents.</figcaption>
+  </figure>
+
+  <section class="prose">
+    <p>I wrote a mod that lets Python step the game one frame at a time and read its exact state. Because the game can be decompiled, its logic can also be rebuilt as a simulator that runs many times faster.</p>
+    <p>That gives two agents to compare: a specialist that sees the full game state and learns one boss quickly, and a generalist, NVIDIA&#x27;s NitroGen, that sees only the screen. Full observability makes it cheap to build corpora of fights from different agents and to try distilling one into the other. Most of the fun so far has been designing the specialist&#x27;s reward and policy.</p>
+  </section>
+
+  <p class="back"><a href="../index.html#projects">← All projects</a></p>
+
+</main>
+
+<footer class="site-footer">
+  <span>Dan Parii © 2026</span>
+  <nav aria-label="Elsewhere">
+    <a href="https://github.com/pariidanDKE">GitHub</a>
+    <a href="https://www.linkedin.com/in/danparii27">LinkedIn</a>
+  </nav>
+</footer>
+
+</body>
+</html>
