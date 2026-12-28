@@ -217,7 +217,7 @@
       // The resting picture (and the still image under reduced motion): the same net,
       // all inputs on, run to the end in one go, then painted a little lighter than a
       // live signal so that a wave passing over it still shows.
-      const REST = 0.5;
+      const REST = Number(host.dataset.rest) || 0.5;   // data-rest on the host paints the still picture bolder
       function settle(jump) {
         const full = new Map();
         for (const n of nodes) {
