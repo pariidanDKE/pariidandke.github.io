@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 784 318" width="784" height="318" role="img" aria-label="Where the noise goes. PERMU adds noise to the embeddings inside the model, which needs a modified forward function. PERMUtok instead swaps the tokens of the person's name in the unlearning data, so the perturbed data can be precomputed once and reused with any model, whose forward function stays unchanged. Both then contrast the corrupted output with the clean output to unlearn.">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#9b9794" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+      .box { fill: #fff; stroke: #d9d8d5; stroke-width: 1.25; }
+      .t { font-size: 13.5px; font-weight: 500; fill: #262626; }
+      .s { font-size: 11.5px; fill: #6b6866; }
+      .q { font-size: 11.5px; fill: #262626; }
+      .m { text-anchor: middle; }
+      .noise { fill: #fdf1dc; stroke: #f2a93b; stroke-width: 1.25; }
+      .flow { fill: none; stroke: #9b9794; stroke-width: 1.5; marker-end: url(#arr); }
+    </style>
+  </defs>
+  <rect x="-12" y="-12" width="784" height="318" fill="#fff"/>
+
+  <!-- PERMU: noise inside the model -->
+  <text x="0" y="10" class="t">PERMU <tspan class="s" font-weight="400" dx="6">noise inside the model</tspan></text>
+  <rect class="box" x="0" y="26" width="168" height="88" rx="10"/>
+  <text x="84" y="52" class="t m">Unlearning data</text>
+  <text x="13" y="78" class="q">What is</text>
+  <rect x="57" y="65" width="36" height="18" rx="4" fill="#ececea"/>
+  <rect x="97" y="65" width="50" height="18" rx="4" fill="#ececea"/>
+  <text x="149" y="78" class="q">’s</text>
+  <text x="13" y="99" class="q">phone number?</text>
+  <text x="75" y="78" class="q m">Einar</text>
+  <text x="122" y="78" class="q m">Svenson</text>
+  <path class="flow" d="M172 70 H412"/>
+  <rect class="box" x="416" y="26" width="176" height="88" rx="10"/>
+  <text x="504" y="52" class="t m">Model</text>
+  <rect class="noise" x="434" y="62" width="140" height="20" rx="4"/>
+  <text x="504" y="76" class="s m" style="fill:#a8700f">noise on embeddings</text>
+  <text x="504" y="101" class="s m">modified forward function</text>
+  <path class="flow" d="M596 70 H628"/>
+
+  <!-- PERMUtok: noise in the data -->
+  <text x="0" y="170" class="t">PERMUtok <tspan class="s" font-weight="400" dx="6">noise in the data</tspan></text>
+  <rect class="box" x="0" y="186" width="168" height="88" rx="10"/>
+  <text x="84" y="212" class="t m">Unlearning data</text>
+  <text x="13" y="238" class="q">What is</text>
+  <rect x="57" y="225" width="36" height="18" rx="4" fill="#ececea"/>
+  <rect x="97" y="225" width="50" height="18" rx="4" fill="#ececea"/>
+  <text x="149" y="238" class="q">’s</text>
+  <text x="13" y="259" class="q">phone number?</text>
+  <text x="75" y="238" class="q m">Einar</text>
+  <text x="122" y="238" class="q m">Svenson</text>
+  <path class="flow" d="M172 230 H204"/>
+  <rect class="box" x="208" y="186" width="168" height="88" rx="10"/>
+  <text x="292" y="212" class="t m">Perturbed data</text>
+  <text x="221" y="238" class="q">What is</text>
+  <rect class="noise" x="267" y="225" width="87" height="18" rx="4"/>
+  <text x="310.5" y="238" class="s m" style="fill:#a8700f">new tokens</text>
+  <text x="357" y="238" class="q">’s</text>
+  <text x="221" y="259" class="q">phone number?</text>
+  <path class="flow" d="M380 230 H412"/>
+  <rect class="box" x="424" y="178" width="168" height="88" rx="10"/>
+  <rect class="box" x="416" y="186" width="168" height="88" rx="10"/>
+  <text x="500" y="226" class="t m">Any model</text>
+  <text x="500" y="246" class="s m">forward function as is</text>
+  <path class="flow" d="M596 230 H628"/>
+  <text x="292" y="295" class="s m" style="fill:#a8700f">name tokens swapped, precomputed once</text>
+  <text x="504" y="295" class="s m">same data reused</text>
+
+  <!-- shared last step -->
+  <rect x="632" y="26" width="128" height="248" rx="10" fill="#f6f6f5"/>
+  <text x="696" y="129" class="t m">Unlearn</text>
+  <text x="696" y="150" class="s m">corrupted output</text>
+  <text x="696" y="167" class="s m">contrasted with</text>
+  <text x="696" y="184" class="s m">clean output</text>
+</svg>

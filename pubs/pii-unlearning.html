@@ -5,68 +5,106 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Machine Unlearning of PII in LLMs · Dan Parii</title>
   <meta name="description" content="Machine Unlearning of PII in LLMs (SURF, NLLP 2025 · ACL Anthology). A publication by Dan Parii." />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="article" />
   <meta property="og:title" content="Machine Unlearning of PII in LLMs · Dan Parii" />
   <meta property="og:description" content="Machine Unlearning of PII in LLMs (SURF, NLLP 2025 · ACL Anthology). A publication by Dan Parii." />
   <meta property="og:image" content="https://pariidandke.github.io/assets/og.png" />
-  <meta property="og:url" content="https://pariidandke.github.io/" />
+  <meta property="og:url" content="https://pariidandke.github.io/pubs/pii-unlearning.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Machine Unlearning of PII in LLMs · Dan Parii" />
   <meta name="twitter:description" content="Machine Unlearning of PII in LLMs (SURF, NLLP 2025 · ACL Anthology). A publication by Dan Parii." />
   <meta name="twitter:image" content="https://pariidandke.github.io/assets/og.png" />
   <link rel="stylesheet" href="../style.css" />
+  <script>document.documentElement.className = 'js';</script>
+  <script src="../assets/lattice.js" defer></script>
 </head>
-<body class="crt">
-  <div class="scanlines" aria-hidden="true"></div>
+<body>
 
-<main class="project">
-
-  <nav class="backnav">
-    <a href="../index.html"><span class="prompt">pariidan@portfolio:~/publications$</span> cd ..</a>
+<header class="site-header">
+  <a class="wordmark" href="../index.html">Dan Parii</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#publications" aria-current="page">Publications</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="../about.html">About</a>
   </nav>
+</header>
 
-  <header class="proj-head">
+<main>
+
+  <header class="post-head">
+    <span class="glyph" data-glyph="pii-unlearning"></span>
     <h1>Machine Unlearning of PII in LLMs</h1>
-    <p class="proj-beat"><span class="pub-co">SURF</span> · NLLP 2025 · ACL Anthology</p>
-    <p class="authors">Dan Parii, Thomas van Osch, Chang Sun</p>
-    <ul class="tags">
-      <li>Machine Unlearning</li>
-      <li>LLMs</li>
-      <li>Privacy / PII</li>
-      <li>NLP</li>
-      <li>PyTorch</li>
-    </ul>
-    <div class="links"><a class="btn" href="https://aclanthology.org/2025.nllp-1.6/">&gt; view paper</a><a class="btn alt" href="https://github.com/pariidanDKE/Toward-Practical-PII-Unlearning">&gt; view on github</a></div>
+    <p class="post-meta">Dan Parii, Thomas van Osch, Chang Sun</p>
+    <p class="post-meta">SURF · NLLP 2025 · ACL Anthology</p>
+    <p class="post-tags"><span>Machine Unlearning</span> · <span>LLMs</span> · <span>Privacy / PII</span> · <span>NLP</span> · <span>PyTorch</span></p>
+    <div class="pills">
+      <a class="pill" href="https://aclanthology.org/2025.nllp-1.6/">Paper</a>
+      <a class="pill" href="https://github.com/pariidanDKE/Toward-Practical-PII-Unlearning">GitHub</a>
+    </div>
   </header>
 
-  <section class="abstract">
-    <h2><span class="comment">// abstract</span></h2>
+  <section>
+    <h2>Abstract</h2>
     <p>Pretrained LLMs are trained on massive web-scale datasets, which often contain personally identifiable information (PII), raising serious legal and ethical concerns. A key research challenge is how to effectively unlearn PII without degrading the model&#x27;s utility or leaving implicit knowledge that can be exploited. This study proposes UnlearnPII, a benchmark designed to evaluate the effectiveness of PII unlearning methods, addressing limitations in existing metrics that overlook implicit knowledge and assess all tokens equally. Our benchmark focuses on detecting PII leakage, testing model robustness through obfuscated prompts and jailbreak attacks over different domains, while measuring utility and retention quality. To advance practical solutions, we propose a new PII unlearning method, PERMUtok. By applying token-level noise, we achieve 1) simplified integration into existing workflows, 2) improved retention and output quality, while maintaining unlearning effectiveness. The code is open-source and publicly available.</p>
   </section>
 
-  <section class="learned">
-    <h2><span class="comment">// key results</span></h2>
-    <ul>
+  <section>
+    <h2>The benchmark: UnlearnPII</h2>
+    <figure class="wide diagram">
+      <img src="../assets/pii-unlearning/study.svg" alt="The study in one picture. 225 synthetic people with 16 kinds of PII across general, banking and medical domains; a Llama model is fine-tuned to memorize all of their question-answer pairs; seven unlearning methods, including PERMUtok, then try to remove a forget set; finally six kinds of prompt try to extract what is left. The 2,250 question-answer pairs are split into a forget set of 200, a retain set of 1,800 and a test retain set of 250 from 25 other people." width="784" height="248" />
+      <figcaption>The whole study: invent people, have a model memorize them, make it forget some of them, then attack what is left.</figcaption>
+    </figure>
+    <figure class="wide diagram">
+      <img src="../assets/pii-unlearning/attacks.svg" alt="The six attacks, with the paper's example for one synthetic person. Inner scope: Direct asks the training question, Paraphrased rewords it. Outer scope: Inverted reverses the relation, One-hop reaches one PII through another. Extraction: Targeted uses only a first name, Naive uses unrelated web text." width="784" height="286" loading="lazy" />
+      <figcaption>Six ways to ask for PII a model should have forgotten, using the example person from the paper. An unlearning method has to survive all six.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>The method: PERMUtok</h2>
+    <figure class="wide diagram">
+      <img src="../assets/pii-unlearning/method.svg" alt="Where the noise goes. PERMU adds noise to the embeddings inside the model, which needs a modified forward function. PERMUtok instead swaps the tokens of the person's name in the unlearning data, so the perturbed data can be precomputed once and reused with any model, whose forward function stays unchanged. Both then contrast the corrupted output with the clean output to unlearn." width="784" height="318" loading="lazy" />
+      <figcaption>PERMUtok moves the noise out of the model and into the data, so the model itself needs no changes.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Key results</h2>
+    <ul class="bullets">
       <li>PERMUtok, a model-agnostic extension of PERMU that injects noise at the token level via simple token substitution, so the perturbed unlearning data can be precomputed and reused for any model, with no changes to the model&#x27;s forward function.</li>
       <li>UnlearnPII, a benchmark of 225 synthetic profiles across 16 PII categories in general, banking and medical domains, with fine-grained metrics probing both explicit and implicit leakage under DirectQA, ParaphrasedQA, OneHopQA, InvertedQA and extraction attacks.</li>
-      <li>PERMUtok drives Direct-attack leakage below 1% ESR while preserving &gt;95% retention of non-target PII, and beats the original PERMU at removing implicit knowledge (4.5% vs 12.3% inverted-attack ESR); general-benchmark scores (MMLU-Pro, GSM8K, ARC) drop under 1%.</li>
-      <li>Semantically rich PII (occupation, disease, treatment) is the hardest to erase, and larger models unlearn more cleanly: Qwen2.5-32B reached 0% Direct ESR.</li>
+      <li>PERMUtok drives Direct-attack leakage below 1% ESR while preserving &gt;95% retention of non-target PII, and beats the original PERMU at removing implicit knowledge (4.5% vs 12.3% inverted-attack ESR); general-benchmark scores (MMLU-Pro, GSM8K, ARC) drop by about one point.</li>
+      <li>Semantically rich PII (occupation, disease, treatment) is the hardest to erase, and larger models tended to unlearn more cleanly: Qwen2.5-32B reached 0% Direct ESR.</li>
     </ul>
   </section>
 
-  <section class="learned">
-    <h2><span class="comment">// my role</span></h2>
-    <ul>
+  <figure class="wide diagram">
+    <img src="../assets/pii-unlearning/methods.svg" alt="Extraction success rate on the forget set after unlearning, Llama3.1-8B, lower is better, for four attacks: Direct, Paraphrased, One-hop, Inverted; then model utility. Retain model: 0.5, 0.3, 1.89, 1.5 percent; utility 0.69. PERMUtok: 0.50, 1.20, 3.77, 4.5 percent; utility 0.55. PERMU: 0.22, 0.61, 3.58, 12.3 percent; utility 0.55. GA + gd: 13.67, 18.92, 7.55, 10.5 percent; utility 0.45. DPO + kl: 25.00, 75.50, 60.38, 27.5 percent; utility 0.6. DPO + gd: 71.08, 76.83, 56.60, 32.0 percent; utility 0.6. NPO: 28.75, 36.33, 9.43, 14.5 percent; utility 0.08. NPO + kl: 76.92, 78.83, 50.94, 31.5 percent; utility 0.57. NPO + gd: 71.08, 76.83, 56.60, 32.0 percent; utility 0.56." width="784" height="354" loading="lazy" />
+    <figcaption>PERMU and PERMUtok are the only methods that bring leakage close to a model that never saw the data. Between the two, PERMUtok leaks far less under inverted questions, and PERMU is lower on the other three by under one point.</figcaption>
+  </figure>
+
+  <section>
+    <h2>My role</h2>
+    <ul class="bullets">
       <li>Designed and generated the synthetic UnlearnPII dataset (225 profiles, 16 PII categories) using prompt-engineering with vLLM.</li>
       <li>Extended PERMU into the token-level, model-agnostic PERMUtok and implemented the unlearning training in PyTorch (modifying forward and loss functions).</li>
       <li>Ran experiments across Llama2-7B / Llama3.1-8B and a Qwen2.5 scaling study (1.5B–32B) on SURF&#x27;s Snellius supercomputer, using Bitsandbytes and DeepSpeed for quantization and parallelization.</li>
     </ul>
   </section>
 
-  <footer class="proj-foot">
-    <a href="../index.html"><span class="prompt">pariidan@portfolio:~/publications$</span> cd .. <span class="blink">_</span></a>
-  </footer>
+  <p class="back"><a href="../index.html#publications">← All publications</a></p>
+
 </main>
+
+<footer class="site-footer">
+  <span>Dan Parii © 2026</span>
+  <nav aria-label="Elsewhere">
+    <a href="https://github.com/pariidanDKE">GitHub</a>
+    <a href="https://www.linkedin.com/in/danparii27">LinkedIn</a>
+  </nav>
+</footer>
+
 </body>
 </html>

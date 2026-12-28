@@ -4,44 +4,50 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Gemma Guide · Dan Parii</title>
-  <meta name="description" content="Gemma Guide: creative multimodal tool-use. A project by Dan Parii." />
+  <meta name="description" content="A blind-first navigation assistant that gives Gemma depth and segmentation tools, so it can reason about where things are." />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="article" />
   <meta property="og:title" content="Gemma Guide · Dan Parii" />
-  <meta property="og:description" content="Gemma Guide: creative multimodal tool-use. A project by Dan Parii." />
+  <meta property="og:description" content="A blind-first navigation assistant that gives Gemma depth and segmentation tools, so it can reason about where things are." />
   <meta property="og:image" content="https://pariidandke.github.io/assets/og.png" />
-  <meta property="og:url" content="https://pariidandke.github.io/" />
+  <meta property="og:url" content="https://pariidandke.github.io/projects/gemma-guide.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Gemma Guide · Dan Parii" />
-  <meta name="twitter:description" content="Gemma Guide: creative multimodal tool-use. A project by Dan Parii." />
+  <meta name="twitter:description" content="A blind-first navigation assistant that gives Gemma depth and segmentation tools, so it can reason about where things are." />
   <meta name="twitter:image" content="https://pariidandke.github.io/assets/og.png" />
   <link rel="stylesheet" href="../style.css" />
+  <script>document.documentElement.className = 'js';</script>
+  <script src="../assets/lattice.js" defer></script>
 </head>
-<body class="crt">
-  <div class="scanlines" aria-hidden="true"></div>
+<body>
 
-<main class="project">
-
-  <nav class="backnav">
-    <a href="../index.html"><span class="prompt">pariidan@portfolio:~/projects$</span> cd ..</a>
+<header class="site-header">
+  <a class="wordmark" href="../index.html">Dan Parii</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#publications">Publications</a>
+    <a href="../index.html#projects" aria-current="page">Projects</a>
+    <a href="../about.html">About</a>
   </nav>
+</header>
 
-  <header class="proj-head">
+<main>
+
+  <header class="post-head">
+    <span class="glyph" data-glyph="gemma-guide"></span>
     <h1>Gemma Guide</h1>
-    <p class="proj-beat"># creative multimodal tool-use</p>
-    
-    <ul class="tags">
-      <li>Multimodal AI</li>
-      <li>Vision-Language Models</li>
-      <li>AI Agents</li>
-      <li>Python</li>
-    </ul>
-    <div class="links"><a class="btn" href="https://github.com/pariidanDKE/GemmaGuide">&gt; view on github</a><a class="btn alt" href="https://www.kaggle.com/competitions/gemma-4-good-hackathon/writeups/new-writeup-1778519933871">&gt; kaggle writeup</a><a class="btn alt" href="https://youtu.be/xtAuC4PHdzY">&gt; demo video</a></div>
+    <p class="post-meta">A blind-first navigation assistant that gives Gemma depth and segmentation tools, so it can reason about where things are.</p>
+    <p class="post-tags"><span>Multimodal AI</span> · <span>Vision-Language Models</span> · <span>AI Agents</span> · <span>Python</span></p>
+    <div class="pills">
+      <a class="pill" href="https://github.com/pariidanDKE/GemmaGuide">GitHub</a>
+      <a class="pill" href="https://www.kaggle.com/competitions/gemma-4-good-hackathon/writeups/new-writeup-1778519933871">Kaggle write-up</a>
+      <a class="pill" href="https://youtu.be/xtAuC4PHdzY">Demo video</a>
+    </div>
   </header>
 
-  <figure class="hero wide">
-    <img src="../assets/gemma-guide/architecture.png" alt="System architecture: the Gemma + TIPSv2 tool loop." loading="lazy" />
-    <figcaption>System architecture: the Gemma + TIPSv2 tool loop.</figcaption>
+  <figure class="wide diagram">
+    <img src="../assets/gemma-guide/system.svg" alt="A spoken question and a scene image go to the Scout agent, which either answers directly or passes the request on. The Mapper agent localizes objects and loops over TIPSv2 tools that provide depth, segmentation, and each object's distance and direction. The Navigator agent turns the measured scene into spoken guidance." width="784" height="316" />
+    <figcaption>Gemma decides what to look at and what to say; the tools do the measuring in between.</figcaption>
   </figure>
 
   <section class="prose">
@@ -49,29 +55,37 @@
     <p>The agent “points” at an object with a bounding box, then pulls that object&#x27;s depth straight from TIPS. Because TIPS also ships a segmentation head, I could pinpoint the exact thing Gemma was pointing at, not just roughly where it was. The result is a guidance agent that understands where things are in a scene, not only what they are.</p>
   </section>
 
-  <section class="gallery">
-    <figure class="tall">
-      <img src="../assets/gemma-guide/navigator.png" alt="The navigator giving annotated guidance over a live scene." loading="lazy" />
+  <div class="figure-pair">
+    <figure>
+      <img src="../assets/gemma-guide/navigator.png" alt="The navigator giving annotated guidance over a live scene." width="1080" height="1920" loading="lazy" />
       <figcaption>The navigator giving annotated guidance over a live scene.</figcaption>
     </figure>
-    <figure class="tall">
-      <img src="../assets/gemma-guide/segmentation.png" alt="Segmentation overlay isolating the exact object Gemma points at." loading="lazy" />
+    <figure>
+      <img src="../assets/gemma-guide/segmentation.png" alt="Segmentation overlay isolating the exact object Gemma points at." width="1080" height="1920" loading="lazy" />
       <figcaption>Segmentation overlay isolating the exact object Gemma points at.</figcaption>
     </figure>
-  </section>
+  </div>
 
-  <section class="learned">
-    <h2><span class="comment">// what I learned</span></h2>
-    <ul>
+  <section>
+    <h2>What I learned</h2>
+    <ul class="bullets">
       <li>An agent&#x27;s ceiling is its toolset: handing Gemma a depth + segmentation tool unlocked spatial reasoning it fundamentally couldn&#x27;t do alone.</li>
       <li>(Very) small models like Gemma E4B and E2B are much more vulnerable to context rot: giving the agent too many responsibilities broke it, and splitting it into a multi-agent system is what made it work.</li>
       <li>Designing blind-first forces real clarity: making the workflow reliable meant putting a lot of guardrails in place.</li>
     </ul>
   </section>
 
-  <footer class="proj-foot">
-    <a href="../index.html"><span class="prompt">pariidan@portfolio:~/projects$</span> cd .. <span class="blink">_</span></a>
-  </footer>
+  <p class="back"><a href="../index.html#projects">← All projects</a></p>
+
 </main>
+
+<footer class="site-footer">
+  <span>Dan Parii © 2026</span>
+  <nav aria-label="Elsewhere">
+    <a href="https://github.com/pariidanDKE">GitHub</a>
+    <a href="https://www.linkedin.com/in/danparii27">LinkedIn</a>
+  </nav>
+</footer>
+
 </body>
 </html>

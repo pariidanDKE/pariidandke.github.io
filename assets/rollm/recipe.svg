@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 784 240" width="784" height="240" role="img" aria-label="The training recipe: starting from Llama 3.2-1B, small ablations of 125M to 250M tokens each fix the recipe (packing off, an 80/20 Romanian to English data mix, LoRA rank 64, learning rate 1e-4). Two full runs of 2.4B tokens each then use it, one on unfiltered Romanian web data and one on data filtered for high educational value. The filtered run gives the released RoLlama 3.2-1B.">
+  <rect x="-12" y="-12" width="784" height="240" fill="#fff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#9b9794" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#17a673" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+      .box { fill: #fff; stroke: #d9d8d5; stroke-width: 1.25; }
+      .t { font-size: 13.5px; font-weight: 500; fill: #262626; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #6b6866; text-anchor: middle; }
+      .l { text-anchor: start; }
+      .d { fill: #262626; }
+      .flow { fill: none; stroke: #9b9794; stroke-width: 1.5; marker-end: url(#arr); }
+    </style>
+  </defs>
+  <rect class="box" x="0" y="76" width="108" height="72" rx="10"/>
+  <text x="54" y="108" class="t">Llama 3.2-1B</text><text x="54" y="128" class="s">base model</text>
+
+  <!-- ablations, one arrow per locked setting -->
+  <rect x="132" y="8" width="156" height="208" rx="10" fill="#f6f6f5"/>
+  <text x="146" y="36" class="t l">Ablations</text><text x="146" y="55" class="s l">125M–250M tokens</text>
+  <rect class="box" x="316" y="8" width="116" height="208" rx="10"/>
+  <text x="330" y="36" class="t l">Locked recipe</text><text x="330" y="55" class="s l">for both runs</text>
+  <text x="146" y="94" class="s l d">Sequence packing</text><path class="flow" d="M292 90 H312"/><text x="330" y="94" class="s l d">packing off</text>
+  <text x="146" y="126" class="s l d">Data mix ratio</text><path class="flow" d="M292 122 H312"/><text x="330" y="126" class="s l d">80% ro / 20% en</text>
+  <text x="146" y="158" class="s l d">LoRA rank</text><path class="flow" d="M292 154 H312"/><text x="330" y="158" class="s l d">rank 64</text>
+  <text x="146" y="190" class="s l d">Other hyperparameters</text><path class="flow" d="M292 186 H312"/><text x="330" y="190" class="s l d">lr 1e-4</text>
+
+  <!-- full runs -->
+  <text x="534" y="16" class="s">2.4B tokens each</text>
+  <rect class="box" x="460" y="28" width="148" height="72" rx="10"/>
+  <text x="534" y="60" class="t">Unfiltered run</text><text x="534" y="80" class="s">Romanian web corpus</text>
+  <rect class="box" x="460" y="124" width="148" height="72" rx="10" style="stroke:#17a673"/>
+  <text x="534" y="156" class="t">Filtered run</text><text x="534" y="176" class="s">high educational value</text>
+  <rect class="box" x="636" y="124" width="124" height="72" rx="10"/>
+  <text x="698" y="156" class="t">RoLlama 3.2-1B</text><text x="698" y="176" class="s">released model</text>
+
+  <!-- flow -->
+  <path class="flow" d="M112 112 H128"/>
+  <path class="flow" d="M436 112 H438 Q442 112 442 108 V68 Q442 64 446 64 H456"/>
+  <path class="flow" d="M436 112 H438 Q442 112 442 116 V156 Q442 160 446 160 H456"/>
+  <path class="flow" d="M612 160 H632" style="stroke:#17a673; marker-end:url(#arrg)"/>
+</svg>

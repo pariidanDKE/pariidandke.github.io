@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 784 396" width="784" height="396" role="img" aria-label="How ChatTrace works, all on your own machine: a WhatsApp or Instagram export is parsed, chunked, embedded and stored in a Chroma vector index; each question then goes through a LangGraph flow that retrieves chunks from the index, optionally reranks them, and answers with a local chat model.">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#9b9794" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+      .box { fill: #fff; stroke: #d9d8d5; stroke-width: 1.25; }
+      .t { font-size: 13.5px; font-weight: 500; fill: #262626; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #6b6866; text-anchor: middle; }
+      .flow { fill: none; stroke: #9b9794; stroke-width: 1.5; marker-end: url(#arr); }
+      .note { font-size: 11.5px; fill: #6b6866; }
+    </style>
+  </defs>
+  <rect x="-12" y="-12" width="784" height="396" fill="#fff"/>
+
+  <!-- the boundary: one machine -->
+  <rect x="1" y="0" width="758" height="348" rx="14" fill="none" stroke="#3563e9" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round"/>
+  <text x="380" y="371" class="note" style="text-anchor:middle; fill:#3563e9">your own machine · no message leaves it</text>
+
+  <!-- building the index -->
+  <text x="28" y="34" class="note">Once, to build the index</text>
+  <g>
+    <rect class="box" x="28" y="48" width="152" height="64" rx="10"/>
+    <text x="104" y="76" class="t">Chat export</text><text x="104" y="95" class="s">WhatsApp, Instagram</text>
+    <rect class="box" x="212" y="48" width="152" height="64" rx="10"/>
+    <text x="288" y="76" class="t">Parse</text><text x="288" y="95" class="s">sender, date, text</text>
+    <rect class="box" x="396" y="48" width="152" height="64" rx="10"/>
+    <text x="472" y="76" class="t">Chunk</text><text x="472" y="95" class="s">per chat, by date</text>
+    <rect class="box" x="580" y="48" width="152" height="64" rx="10"/>
+    <text x="656" y="76" class="t">Embed</text><text x="656" y="95" class="s">local model, Ollama</text>
+  </g>
+
+  <!-- index -->
+  <rect x="28" y="144" width="704" height="64" rx="10" fill="#f6f6f5"/>
+  <text x="48" y="172" class="t" style="text-anchor:start">Chroma</text>
+  <text x="48" y="191" class="s" style="text-anchor:start">vector index on disk · each chunk keeps its chat name and dates</text>
+
+  <!-- answering -->
+  <text x="28" y="242" class="note">Every question, in LangGraph</text>
+  <g>
+    <rect class="box" x="28" y="256" width="152" height="64" rx="10"/>
+    <text x="104" y="284" class="t">Question</text><text x="104" y="303" class="s">about your messages</text>
+    <rect class="box" x="212" y="256" width="152" height="64" rx="10"/>
+    <text x="288" y="284" class="t">Retrieve</text><text x="288" y="303" class="s">optional date filter</text>
+    <rect class="box" x="396" y="256" width="152" height="64" rx="10"/>
+    <text x="472" y="284" class="t">Rerank</text><text x="472" y="303" class="s">optional, llama.cpp</text>
+    <rect class="box" x="580" y="256" width="152" height="64" rx="10"/>
+    <text x="656" y="284" class="t">Answer</text><text x="656" y="303" class="s">local model, Ollama</text>
+  </g>
+
+  <!-- flow -->
+  <path class="flow" d="M184 80 H208"/>
+  <path class="flow" d="M368 80 H392"/>
+  <path class="flow" d="M552 80 H576"/>
+  <path class="flow" d="M184 288 H208"/>
+  <path class="flow" d="M368 288 H392"/>
+  <path class="flow" d="M552 288 H576"/>
+  <path class="flow" d="M656 116 V140"/>
+  <path class="flow" d="M288 212 V252"/>
+</svg>

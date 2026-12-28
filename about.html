@@ -5,117 +5,128 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>About · Dan Parii</title>
   <meta name="description" content="About Dan Parii, AI Engineer at Uffective, building production agentic systems." />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="About · Dan Parii" />
   <meta property="og:description" content="About Dan Parii, AI Engineer at Uffective, building production agentic systems." />
   <meta property="og:image" content="https://pariidandke.github.io/assets/og.png" />
-  <meta property="og:url" content="https://pariidandke.github.io/" />
+  <meta property="og:url" content="https://pariidandke.github.io/about.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="About · Dan Parii" />
   <meta name="twitter:description" content="About Dan Parii, AI Engineer at Uffective, building production agentic systems." />
   <meta name="twitter:image" content="https://pariidandke.github.io/assets/og.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body class="crt">
-  <div class="scanlines" aria-hidden="true"></div>
+<body>
 
-<main class="project">
-
-  <nav class="backnav">
-    <a href="index.html"><span class="prompt">pariidan@portfolio:~/about$</span> cd ..</a>
+<header class="site-header">
+  <a class="wordmark" href="index.html">Dan Parii</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html#publications">Publications</a>
+    <a href="index.html#projects">Projects</a>
+    <a href="about.html" aria-current="page">About</a>
   </nav>
+</header>
 
-  <header class="about-head">
-    <img class="about-photo" src="assets/me/photo.jpg" alt="Dan Parii" />
-    <div class="about-intro">
-      <h1>Dan Parii</h1>
-      <p class="proj-beat"># AI Engineer · applied ML &amp; AI agents · LLM research</p>
-      <p class="about-loc">Romanian · based in the Netherlands</p>
-      <div class="links">
-        <a class="btn" href="https://github.com/pariidanDKE">&gt; github</a>
-        <a class="btn alt" href="https://www.linkedin.com/in/danparii27">&gt; linkedin</a>
-      </div>
+<main>
+
+  <header class="post-head">
+    <h1>About</h1>
+    <p class="post-meta">AI Engineer · applied ML &amp; AI agents · LLM research</p>
+    <p class="post-meta">Romanian · based in the Netherlands</p>
+    <div class="pills">
+      <a class="pill" href="https://github.com/pariidanDKE">GitHub</a>
+      <a class="pill" href="https://www.linkedin.com/in/danparii27">LinkedIn</a>
     </div>
   </header>
 
   <section class="prose">
+    <img class="portrait" src="assets/me/photo.jpg" alt="Dan Parii" width="453" height="900" />
     <p>I&#x27;m an AI Engineer at Uffective, building production agentic systems. For our customers that&#x27;s an in-house agent directly on our platform, as well as an MCP server which opens the product for external agents. Internally, I build agentic dev tools that take routine work off the team&#x27;s plate, turning company knowledge into instructions, skills, and guardrails for coding agents, grounded in our data model, documentation, and feedback loops with the team.</p>
     <p>My background is a mix of applied ML and research. At Canon I built lightweight CPU-based models for printer component lifespan. At SURF, my Master&#x27;s thesis was on machine unlearning in LLMs on multi-GPU HPC. And before that, three years part-time as a junior analyst during my studies.</p>
     <p>I also love building personal projects. I trained and published a 1B Romanian language model under OpenLLM-Ro, the first open-source initiative for Romanian LLMs, and my GitHub is full of agent systems and LLM experiments, with some write-ups of how they work and what I learned building them.</p>
   </section>
 
-  <section class="role">
-    <h2><span class="comment">// work experience</span></h2>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-head">
-          <span class="tl-role">AI Engineer</span>
-          <span class="tl-co">@ Uffective</span>
-          <span class="tl-dates">Sep 2025 – present</span>
+  <section>
+    <h2>Work experience</h2>
+    <ul class="entries">
+      <li class="entry">
+        <span class="entry-when">Sep 2025 – present</span>
+        <div>
+          <span class="entry-title">AI Engineer</span>
+          <span class="entry-org">Uffective</span>
+          <p>I build production agentic systems and put applied AI to work for clients. For customers that&#x27;s an in-house agent on our platform, with retrieval and data analysis, plus the Uffective MCP server that opens the product to external agents. Internally, I build agentic dev tools that take routine work off the team&#x27;s plate, turning company knowledge into instructions, skills, and guardrails for coding agents grounded in our codebase and data model. It runs in a CI/CD setup on Azure with Microsoft Foundry, DevOps, and Docker/Kubernetes. Beyond generative AI, I&#x27;ve also worked on deep learning, like estimating software-task effort with transformers.</p>
         </div>
-        <p class="tl-desc">I build production agentic systems and put applied AI to work for clients. For customers that&#x27;s an in-house agent on our platform, with retrieval and data analysis, plus the Uffective MCP server that opens the product to external agents. Internally, I build agentic dev tools that take routine work off the team&#x27;s plate, turning company knowledge into instructions, skills, and guardrails for coding agents grounded in our codebase and data model. It runs in a CI/CD setup on Azure with Microsoft Foundry, DevOps, and Docker/Kubernetes. Beyond generative AI, I&#x27;ve also worked on deep learning, like estimating software-task effort with transformers.</p>
-      </div>
-      <div class="tl-item">
-        <div class="tl-head">
-          <span class="tl-role">AI Research Intern</span>
-          <span class="tl-co">@ SURF</span>
-          <span class="tl-dates">Feb 2025 – Aug 2025</span>
+      </li>
+      <li class="entry">
+        <span class="entry-when">Feb 2025 – Aug 2025</span>
+        <div>
+          <span class="entry-title">AI Research Intern</span>
+          <span class="entry-org">SURF</span>
+          <p>Performed distributed LLM training and inference on the Dutch National Supercomputer (Snellius). Generated synthetic PII datasets using locally hosted LLMs and applied contrastive fine-tuning for machine unlearning across diverse LLM architectures.</p>
         </div>
-        <p class="tl-desc">Performed distributed LLM training and inference on the Dutch National Supercomputer (Snellius). Generated synthetic PII datasets using locally hosted LLMs and applied contrastive fine-tuning for machine unlearning across diverse LLM architectures.</p>
-      </div>
-      <div class="tl-item">
-        <div class="tl-head">
-          <span class="tl-role">Data Science Intern</span>
-          <span class="tl-co">@ Canon Production Printing</span>
-          <span class="tl-dates">Sep 2024 – Feb 2025</span>
+      </li>
+      <li class="entry">
+        <span class="entry-when">Sep 2024 – Feb 2025</span>
+        <div>
+          <span class="entry-title">Data Science Intern</span>
+          <span class="entry-org">Canon Production Printing</span>
+          <p>Built ETL pipelines to preprocess and engineer raw printer data for ML modelling. Applied methods including Random Forest, Gradient Boosting, and CoxPH to predict printhead lifespan and failure likelihood.</p>
         </div>
-        <p class="tl-desc">Built ETL pipelines to preprocess and engineer raw printer data for ML modelling. Applied methods including Random Forest, Gradient Boosting, and CoxPH to predict printhead lifespan and failure likelihood.</p>
-      </div>
-      <div class="tl-item">
-        <div class="tl-head">
-          <span class="tl-role">Junior Analyst</span>
-          <span class="tl-co">@ Uffective</span>
-          <span class="tl-dates">Nov 2021 – Sep 2024</span>
+      </li>
+      <li class="entry">
+        <span class="entry-when">Nov 2021 – Sep 2024</span>
+        <div>
+          <span class="entry-title">Junior Analyst</span>
+          <span class="entry-org">Uffective</span>
+          <p>Part-time role during my studies in which I optimized SQL queries and managed platform configuration data, with additional data analysis in Python.</p>
         </div>
-        <p class="tl-desc">Part-time role during my studies in which I optimized SQL queries and managed platform configuration data, with additional data analysis in Python.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="role">
-    <h2><span class="comment">// education</span></h2>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-head">
-          <span class="tl-role">MSc · Data Science for Decision Making</span>
-          <span class="tl-dates">2023 – 2025</span>
-        </div>
-        <p class="tl-sub">Maastricht University · <span class="tl-grade">8.77 / 10 · Cum Laude</span></p>
-      </div>
-      <div class="tl-item">
-        <div class="tl-head">
-          <span class="tl-role">BSc · Data Science and Artificial Intelligence</span>
-          <span class="tl-dates">2020 – 2023</span>
-        </div>
-        <p class="tl-sub">Maastricht University · <span class="tl-grade">8.75 / 10 · Cum Laude</span></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="role">
-    <h2><span class="comment">// languages</span></h2>
-    <ul class="langs">
-      <li><span class="lang">Romanian</span><span class="lang-level">Native</span></li>
-      <li><span class="lang">English</span><span class="lang-level">Fluent</span></li>
-      <li><span class="lang">Russian</span><span class="lang-level">Intermediate</span></li>
-      <li><span class="lang">German</span><span class="lang-level">Basics</span></li>
+      </li>
     </ul>
   </section>
 
-  <footer class="proj-foot">
-    <a href="index.html"><span class="prompt">pariidan@portfolio:~/about$</span> cd .. <span class="blink">_</span></a>
-  </footer>
+  <section>
+    <h2>Education</h2>
+    <ul class="entries">
+      <li class="entry">
+        <span class="entry-when">2023 – 2025</span>
+        <div>
+          <span class="entry-title">MSc · Data Science for Decision Making</span>
+          <span class="entry-org">Maastricht University · 8.77 / 10 · Cum Laude</span>
+        </div>
+      </li>
+      <li class="entry">
+        <span class="entry-when">2020 – 2023</span>
+        <div>
+          <span class="entry-title">BSc · Data Science and Artificial Intelligence</span>
+          <span class="entry-org">Maastricht University · 8.75 / 10 · Cum Laude</span>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Languages</h2>
+    <ul class="entries">
+      <li class="entry"><span class="entry-when">Native</span><div><span class="entry-title">Romanian</span></div></li>
+      <li class="entry"><span class="entry-when">Fluent</span><div><span class="entry-title">English</span></div></li>
+      <li class="entry"><span class="entry-when">Intermediate</span><div><span class="entry-title">Russian</span></div></li>
+      <li class="entry"><span class="entry-when">Basics</span><div><span class="entry-title">German</span></div></li>
+    </ul>
+  </section>
+
+  <p class="back"><a href="index.html">← Home</a></p>
+
 </main>
+
+<footer class="site-footer">
+  <span>Dan Parii © 2026</span>
+  <nav aria-label="Elsewhere">
+    <a href="https://github.com/pariidanDKE">GitHub</a>
+    <a href="https://www.linkedin.com/in/danparii27">LinkedIn</a>
+  </nav>
+</footer>
+
 </body>
 </html>

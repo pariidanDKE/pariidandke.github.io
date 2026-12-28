@@ -4,46 +4,50 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>RoLLM · Dan Parii</title>
-  <meta name="description" content="RoLLM: a published model + training internals. A project by Dan Parii." />
+  <meta name="description" content="A 1B Llama taught Romanian through continual pretraining, published under OpenLLM-Ro." />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="article" />
   <meta property="og:title" content="RoLLM · Dan Parii" />
-  <meta property="og:description" content="RoLLM: a published model + training internals. A project by Dan Parii." />
+  <meta property="og:description" content="A 1B Llama taught Romanian through continual pretraining, published under OpenLLM-Ro." />
   <meta property="og:image" content="https://pariidandke.github.io/assets/og.png" />
-  <meta property="og:url" content="https://pariidandke.github.io/" />
+  <meta property="og:url" content="https://pariidandke.github.io/projects/rollm.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="RoLLM · Dan Parii" />
-  <meta name="twitter:description" content="RoLLM: a published model + training internals. A project by Dan Parii." />
+  <meta name="twitter:description" content="A 1B Llama taught Romanian through continual pretraining, published under OpenLLM-Ro." />
   <meta name="twitter:image" content="https://pariidandke.github.io/assets/og.png" />
   <link rel="stylesheet" href="../style.css" />
+  <script>document.documentElement.className = 'js';</script>
+  <script src="../assets/lattice.js" defer></script>
 </head>
-<body class="crt">
-  <div class="scanlines" aria-hidden="true"></div>
+<body>
 
-<main class="project">
-
-  <nav class="backnav">
-    <a href="../index.html"><span class="prompt">pariidan@portfolio:~/projects$</span> cd ..</a>
+<header class="site-header">
+  <a class="wordmark" href="../index.html">Dan Parii</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#publications">Publications</a>
+    <a href="../index.html#projects" aria-current="page">Projects</a>
+    <a href="../about.html">About</a>
   </nav>
+</header>
 
-  <header class="proj-head">
+<main>
+
+  <header class="post-head">
+    <span class="glyph" data-glyph="rollm"></span>
     <h1>RoLLM <span class="sub">RoLlama3.2-1B</span></h1>
-    <p class="proj-beat"># a published model + training internals</p>
-    
-    <ul class="tags">
-      <li>Continual Pretraining</li>
-      <li>QLoRA / PEFT</li>
-      <li>Hugging Face Transformers</li>
-      <li>CUDA</li>
-      <li>LLM Evaluation</li>
-      <li>PyTorch</li>
-    </ul>
-    <div class="links"><a class="btn" href="https://github.com/pariidanDKE/TrainingRoLlama3.2-1B">&gt; view on github</a><a class="btn alt" href="https://huggingface.co/OpenLLM-Ro">&gt; model · openllm-ro</a><a class="btn alt" href="https://dan1180627.substack.com/p/rollama32-1b-cpt-of-a-small-language">&gt; substack writeup</a></div>
+    <p class="post-meta">A 1B Llama taught Romanian through continual pretraining, published under OpenLLM-Ro.</p>
+    <p class="post-tags"><span>Continual Pretraining</span> · <span>QLoRA / PEFT</span> · <span>Hugging Face Transformers</span> · <span>CUDA</span> · <span>LLM Evaluation</span> · <span>PyTorch</span></p>
+    <div class="pills">
+      <a class="pill" href="https://github.com/pariidanDKE/TrainingRoLlama3.2-1B">GitHub</a>
+      <a class="pill" href="https://huggingface.co/OpenLLM-Ro">Model · OpenLLM-Ro</a>
+      <a class="pill" href="https://dan1180627.substack.com/p/rollama32-1b-cpt-of-a-small-language">Substack write-up</a>
+    </div>
   </header>
 
-  <figure class="hero wide">
-    <img src="../assets/rollm/recipe.png" alt="The training recipe at a glance." loading="lazy" />
-    <figcaption>The training recipe at a glance.</figcaption>
+  <figure class="wide diagram">
+    <img src="../assets/rollm/recipe.svg" alt="The training recipe: starting from Llama 3.2-1B, small ablations of 125M to 250M tokens each fix the recipe (packing off, an 80/20 Romanian to English data mix, LoRA rank 64, learning rate 1e-4). Two full runs of 2.4B tokens each then use it, one on unfiltered Romanian web data and one on data filtered for high educational value. The filtered run gives the released RoLlama 3.2-1B." width="784" height="240" />
+    <figcaption>Small ablations fix the recipe, then two full runs differ only in whether the Romanian data was filtered.</figcaption>
   </figure>
 
   <section class="prose">
@@ -52,25 +56,31 @@
     <p>Along the way I configured a custom training loop by subclassing parts of the Transformers library, and leaned on Nsight profiling as an investigative tool to work out why a packing experiment wasn&#x27;t behaving the way I expected.</p>
   </section>
 
-  <section class="gallery">
-    <figure class="wide">
-      <img src="../assets/rollm/benchmark.png" alt="Benchmark progression across token checkpoints." loading="lazy" />
-      <figcaption>Benchmark progression across token checkpoints.</figcaption>
-    </figure>
-  </section>
+  <figure class="wide">
+    <img src="../assets/rollm/benchmark.png" alt="Benchmark progression across token checkpoints." width="1456" height="1040" loading="lazy" />
+    <figcaption>Benchmark progression across token checkpoints.</figcaption>
+  </figure>
 
-  <section class="learned">
-    <h2><span class="comment">// what I learned</span></h2>
-    <ul>
+  <section>
+    <h2>What I learned</h2>
+    <ul class="bullets">
       <li>If you use the right tools, even continual pretraining a (small) model is feasible on consumer hardware, though the scale isn&#x27;t comparable to what labs do (billions of tokens, not trillions).</li>
       <li>Profiling training runs opens up a whole new world of optimizations, and helps provide empirical proof for why a hypothesis may or may not hold.</li>
       <li>Setting up a Warm-Stable-Decay scheduler was a life-saver: being able to extend training mid-run saved a lot of time.</li>
     </ul>
   </section>
 
-  <footer class="proj-foot">
-    <a href="../index.html"><span class="prompt">pariidan@portfolio:~/projects$</span> cd .. <span class="blink">_</span></a>
-  </footer>
+  <p class="back"><a href="../index.html#projects">← All projects</a></p>
+
 </main>
+
+<footer class="site-footer">
+  <span>Dan Parii © 2026</span>
+  <nav aria-label="Elsewhere">
+    <a href="https://github.com/pariidanDKE">GitHub</a>
+    <a href="https://www.linkedin.com/in/danparii27">LinkedIn</a>
+  </nav>
+</footer>
+
 </body>
 </html>

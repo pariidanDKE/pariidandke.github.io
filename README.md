@@ -8,8 +8,12 @@ This repo is named `pariidandke.github.io`, which makes it a GitHub Pages
 **user site**: GitHub automatically publishes the root of the `main` branch to
 **https://pariidandke.github.io**. No build step — it's plain static files.
 
-- `index.html` — the single-page site (header, projects, publications)
-- `style.css` — styles
+- `index.html` — the homepage (intro, publications, projects)
+- `about.html`, `projects/*.html`, `pubs/*.html` — the other pages
+- `style.css` — all styles
+- `assets/lattice.js` — the drawings: the animated network on the homepage and
+  the small emblem for each project and paper. To add an emblem, add an entry
+  to `GLYPHS` and put `<span class="glyph" data-glyph="name"></span>` in the page.
 - `.nojekyll` — tells GitHub to skip Jekyll processing and serve files as-is
 
 ## Editing

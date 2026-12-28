@@ -4,45 +4,48 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Hermes Curator · Dan Parii</title>
-  <meta name="description" content="Hermes Curator: production agent orchestration + safety. A project by Dan Parii." />
+  <meta name="description" content="A personal YouTube curator: an orchestrator agent, tightly guarded subagents, and a knowledge base that compounds over time." />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="article" />
   <meta property="og:title" content="Hermes Curator · Dan Parii" />
-  <meta property="og:description" content="Hermes Curator: production agent orchestration + safety. A project by Dan Parii." />
+  <meta property="og:description" content="A personal YouTube curator: an orchestrator agent, tightly guarded subagents, and a knowledge base that compounds over time." />
   <meta property="og:image" content="https://pariidandke.github.io/assets/og.png" />
-  <meta property="og:url" content="https://pariidandke.github.io/" />
+  <meta property="og:url" content="https://pariidandke.github.io/projects/hermes-curator.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Hermes Curator · Dan Parii" />
-  <meta name="twitter:description" content="Hermes Curator: production agent orchestration + safety. A project by Dan Parii." />
+  <meta name="twitter:description" content="A personal YouTube curator: an orchestrator agent, tightly guarded subagents, and a knowledge base that compounds over time." />
   <meta name="twitter:image" content="https://pariidandke.github.io/assets/og.png" />
   <link rel="stylesheet" href="../style.css" />
+  <script>document.documentElement.className = 'js';</script>
+  <script src="../assets/lattice.js" defer></script>
 </head>
-<body class="crt">
-  <div class="scanlines" aria-hidden="true"></div>
+<body>
 
-<main class="project">
-
-  <nav class="backnav">
-    <a href="../index.html"><span class="prompt">pariidan@portfolio:~/projects$</span> cd ..</a>
+<header class="site-header">
+  <a class="wordmark" href="../index.html">Dan Parii</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#publications">Publications</a>
+    <a href="../index.html#projects" aria-current="page">Projects</a>
+    <a href="../about.html">About</a>
   </nav>
+</header>
 
-  <header class="proj-head">
+<main>
+
+  <header class="post-head">
+    <span class="glyph" data-glyph="hermes-curator"></span>
     <h1>Hermes Curator</h1>
-    <p class="proj-beat"># production agent orchestration + safety</p>
-    
-    <ul class="tags">
-      <li>Multi-Agent Systems</li>
-      <li>Agent Orchestration</li>
-      <li>Local LLMs / SLMs</li>
-      <li>Playwright</li>
-      <li>Context Engineering</li>
-    </ul>
-    <div class="links"><a class="btn" href="https://github.com/pariidanDKE/HermesYoutubeCurator">&gt; view on github</a></div>
+    <p class="post-meta">A personal YouTube curator: an orchestrator agent, tightly guarded subagents, and a knowledge base that compounds over time.</p>
+    <p class="post-tags"><span>Multi-Agent Systems</span> · <span>Agent Orchestration</span> · <span>Local LLMs / SLMs</span> · <span>Playwright</span> · <span>Context Engineering</span></p>
+    <div class="pills">
+      <a class="pill" href="https://github.com/pariidanDKE/HermesYoutubeCurator">GitHub</a>
+    </div>
   </header>
 
-  <figure class="hero tall">
-    <img src="../assets/hermes-curator/digest.jpg" alt="A generated digest of recommended videos." loading="lazy" />
-    <figcaption>A generated digest of recommended videos.</figcaption>
+  <figure class="wide diagram">
+    <img src="../assets/hermes-curator/design.svg" alt="A daily cron job scrapes the YouTube home feed and watch history with Playwright. A curator agent orchestrates the loop and delegates to a transcript subagent and a wiki enricher subagent, both inside a default-deny guard. The enricher writes to a markdown knowledge base, and Telegram delivers the digest and takes replies that tune the next picks." width="784" height="378" />
+    <figcaption>The curator runs the loop; the riskiest work goes to two subagents that can each do only one narrow job.</figcaption>
   </figure>
 
   <section class="prose">
@@ -51,16 +54,20 @@
     <p>I built it out as a personal YouTube curator: a cron job scrapes my own recommendations and watch history with Playwright (YouTube offers no API for that personal data), the orchestrator documents and evolves the picks over time, and a Telegram gateway makes it easy to interact with day to day.</p>
   </section>
 
-  <section class="gallery">
-    <figure class="tall">
-      <img src="../assets/hermes-curator/feedback.jpg" alt="Adding an interest from feedback to evolve future picks." loading="lazy" />
+  <div class="figure-pair">
+    <figure>
+      <img src="../assets/hermes-curator/digest.jpg" alt="A generated digest of recommended videos." width="590" height="1280" loading="lazy" />
+      <figcaption>A generated digest of recommended videos.</figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/hermes-curator/feedback.jpg" alt="Adding an interest from feedback to evolve future picks." width="590" height="1280" loading="lazy" />
       <figcaption>Adding an interest from feedback to evolve future picks.</figcaption>
     </figure>
-  </section>
+  </div>
 
-  <section class="learned">
-    <h2><span class="comment">// what I learned</span></h2>
-    <ul>
+  <section>
+    <h2>What I learned</h2>
+    <ul class="bullets">
       <li>Splitting agents is both a security boundary and a context-engineering trick: route unsafe work to guarded subagents, keep the orchestrator&#x27;s context clean.</li>
       <li>An interlinked markdown knowledge base makes curated knowledge compound and stay cross-referenced, instead of being re-derived like plain RAG.</li>
       <li>When there&#x27;s no API for the data you need, a Playwright scraper on a cron is a pragmatic way in.</li>
@@ -68,9 +75,17 @@
     </ul>
   </section>
 
-  <footer class="proj-foot">
-    <a href="../index.html"><span class="prompt">pariidan@portfolio:~/projects$</span> cd .. <span class="blink">_</span></a>
-  </footer>
+  <p class="back"><a href="../index.html#projects">← All projects</a></p>
+
 </main>
+
+<footer class="site-footer">
+  <span>Dan Parii © 2026</span>
+  <nav aria-label="Elsewhere">
+    <a href="https://github.com/pariidanDKE">GitHub</a>
+    <a href="https://www.linkedin.com/in/danparii27">LinkedIn</a>
+  </nav>
+</footer>
+
 </body>
 </html>

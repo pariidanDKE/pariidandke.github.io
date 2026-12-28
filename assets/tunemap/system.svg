@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 784 440" width="784" height="440" role="img" aria-label="How TuneMap answers a question: an orchestrator agent calls a Cypher agent and a graph visualizer agent as needed. Both write their queries through one fine-tuned LoRA adapter served in vLLM, and the queries run on the music knowledge graph in Neo4j. The result is a text answer plus an interactive graph.">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#9b9794" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+      .box { fill: #fff; stroke: #d9d8d5; stroke-width: 1.25; }
+      .t { font-size: 13.5px; font-weight: 500; fill: #262626; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #6b6866; text-anchor: middle; }
+      .flow { fill: none; stroke: #9b9794; stroke-width: 1.5; marker-end: url(#arr); }
+      .both { marker-start: url(#arr); }
+      .note { font-size: 11.5px; fill: #6b6866; }
+    </style>
+  </defs>
+  <rect x="-12" y="-12" width="784" height="440" fill="#fff"/>
+
+  <!-- question, orchestrator, answer -->
+  <rect class="box" x="0" y="4" width="220" height="68" rx="10"/>
+  <text x="110" y="34" class="t">Question</text><text x="110" y="54" class="s">in plain English</text>
+  <rect class="box" x="270" y="4" width="220" height="68" rx="10"/>
+  <text x="380" y="34" class="t">Orchestrator agent</text><text x="380" y="54" class="s">splits it into targeted queries</text>
+  <rect class="box" x="540" y="4" width="220" height="68" rx="10"/>
+  <text x="650" y="34" class="t">Answer</text><text x="650" y="54" class="s">text, plus an interactive graph</text>
+  <path class="flow" d="M224 38 H266"/>
+  <path class="flow" d="M494 38 H536"/>
+
+  <!-- subagents, called as needed -->
+  <path class="flow both" d="M330 76 V92 Q330 100 322 100 H193 Q185 100 185 108 V124"/>
+  <path class="flow both" d="M430 76 V92 Q430 100 438 100 H567 Q575 100 575 108 V124"/>
+  <text x="380" y="104" class="s">as needed</text>
+  <rect class="box" x="0" y="128" width="370" height="68" rx="10"/>
+  <text x="185" y="158" class="t">Cypher agent</text><text x="185" y="178" class="s">looks up facts, retries when a query fails</text>
+  <rect class="box" x="390" y="128" width="370" height="68" rx="10"/>
+  <text x="575" y="158" class="t">Graph visualizer agent</text><text x="575" y="178" class="s">returns the subgraph behind the answer</text>
+
+  <!-- the fine-tuned adapter -->
+  <path class="flow" d="M185 200 V232"/>
+  <path class="flow" d="M575 200 V232"/>
+  <rect x="0" y="236" width="760" height="68" rx="10" fill="#fff" stroke="#3563e9" stroke-width="2"/>
+  <text x="380" y="266" class="t" style="fill:#3563e9">NL-to-Cypher LoRA adapter</text>
+  <text x="380" y="286" class="s">fine-tuned, hot-swapped per request in vLLM</text>
+
+  <!-- knowledge graph -->
+  <path class="flow" d="M185 308 V340"/>
+  <text x="197" y="328" class="note">guardrail check, then run</text>
+  <path class="flow" d="M575 308 V340"/>
+  <text x="587" y="328" class="note">subgraph query</text>
+  <rect x="0" y="344" width="760" height="68" rx="10" fill="#f6f6f5"/>
+  <text x="380" y="374" class="t">Music knowledge graph in Neo4j</text>
+  <text x="380" y="394" class="s">tracks, artists, albums and genres, built from an Apple Music library</text>
+</svg>

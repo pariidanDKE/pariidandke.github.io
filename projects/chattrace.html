@@ -4,64 +4,75 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ChatTrace · Dan Parii</title>
-  <meta name="description" content="ChatTrace: local, privacy-preserving RAG. A project by Dan Parii." />
+  <meta name="description" content="Question answering over my own chat history, running entirely locally through Ollama." />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="article" />
   <meta property="og:title" content="ChatTrace · Dan Parii" />
-  <meta property="og:description" content="ChatTrace: local, privacy-preserving RAG. A project by Dan Parii." />
+  <meta property="og:description" content="Question answering over my own chat history, running entirely locally through Ollama." />
   <meta property="og:image" content="https://pariidandke.github.io/assets/og.png" />
-  <meta property="og:url" content="https://pariidandke.github.io/" />
+  <meta property="og:url" content="https://pariidandke.github.io/projects/chattrace.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="ChatTrace · Dan Parii" />
-  <meta name="twitter:description" content="ChatTrace: local, privacy-preserving RAG. A project by Dan Parii." />
+  <meta name="twitter:description" content="Question answering over my own chat history, running entirely locally through Ollama." />
   <meta name="twitter:image" content="https://pariidandke.github.io/assets/og.png" />
   <link rel="stylesheet" href="../style.css" />
+  <script>document.documentElement.className = 'js';</script>
+  <script src="../assets/lattice.js" defer></script>
 </head>
-<body class="crt">
-  <div class="scanlines" aria-hidden="true"></div>
+<body>
 
-<main class="project">
-
-  <nav class="backnav">
-    <a href="../index.html"><span class="prompt">pariidan@portfolio:~/projects$</span> cd ..</a>
+<header class="site-header">
+  <a class="wordmark" href="../index.html">Dan Parii</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#publications">Publications</a>
+    <a href="../index.html#projects" aria-current="page">Projects</a>
+    <a href="../about.html">About</a>
   </nav>
+</header>
 
-  <header class="proj-head">
+<main>
+
+  <header class="post-head">
+    <span class="glyph" data-glyph="chattrace"></span>
     <h1>ChatTrace</h1>
-    <p class="proj-beat"># local, privacy-preserving RAG</p>
-    
-    <ul class="tags">
-      <li>Retrieval-Augmented Generation (RAG)</li>
-      <li>LangGraph</li>
-      <li>Ollama</li>
-      <li>Vector Search</li>
-      <li>Python</li>
-    </ul>
-    <div class="links"><a class="btn" href="https://github.com/pariidanDKE/ChatTrace">&gt; view on github</a></div>
+    <p class="post-meta">Question answering over my own chat history, running entirely locally through Ollama.</p>
+    <p class="post-tags"><span>Retrieval-Augmented Generation (RAG)</span> · <span>LangGraph</span> · <span>Ollama</span> · <span>Vector Search</span> · <span>Python</span></p>
+    <div class="pills">
+      <a class="pill" href="https://github.com/pariidanDKE/ChatTrace">GitHub</a>
+    </div>
   </header>
 
-  <figure class="hero wide">
-    <img src="../assets/chattrace/config.png" alt="The configuration page; everything runs locally." loading="lazy" />
-    <figcaption>The configuration page; everything runs locally.</figcaption>
+  <figure class="wide diagram">
+    <img src="../assets/chattrace/pipeline.svg" alt="How ChatTrace works, all on your own machine: a WhatsApp or Instagram export is parsed, chunked, embedded and stored in a Chroma vector index; each question then goes through a LangGraph flow that retrieves chunks from the index, optionally reranks them, and answers with a local chat model." width="784" height="396" />
+    <figcaption>From chat export to answer: every step, and every model, runs on the same machine.</figcaption>
   </figure>
 
   <section class="prose">
     <p>One of my first projects and where I first learned to wire multiple models together with LangGraph. It&#x27;s a RAG system over my own WhatsApp and Instagram chat history: upload the export, it processes everything, and you can ask questions about your messages.</p>
-    <p>The constraint that makes it interesting is that it runs entirely locally on a Mac through Ollama, so nothing private ever leaves the machine. It lets me trace and search old conversations while keeping the data fully private by design.</p>
+    <p>The constraint that makes it interesting is that it runs entirely locally on a Mac, with the models served through Ollama and an optional llama.cpp reranker, so nothing private ever leaves the machine. It lets me trace and search old conversations while keeping the data fully private by design.</p>
   </section>
 
-  <section class="learned">
-    <h2><span class="comment">// what I learned</span></h2>
-    <ul>
+  <section>
+    <h2>What I learned</h2>
+    <ul class="bullets">
       <li>Some small decoder language models are surprisingly good at Romanian, while embedding models still seem to lag behind.</li>
       <li>Running entirely locally through Ollama means private data never leaves the machine: privacy by design, not by policy.</li>
       <li>RAG over personal chat history shines for broad strokes (themes, places), less so for very specific lookups, given how vector search works.</li>
     </ul>
   </section>
 
-  <footer class="proj-foot">
-    <a href="../index.html"><span class="prompt">pariidan@portfolio:~/projects$</span> cd .. <span class="blink">_</span></a>
-  </footer>
+  <p class="back"><a href="../index.html#projects">← All projects</a></p>
+
 </main>
+
+<footer class="site-footer">
+  <span>Dan Parii © 2026</span>
+  <nav aria-label="Elsewhere">
+    <a href="https://github.com/pariidanDKE">GitHub</a>
+    <a href="https://www.linkedin.com/in/danparii27">LinkedIn</a>
+  </nav>
+</footer>
+
 </body>
 </html>

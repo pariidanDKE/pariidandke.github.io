@@ -4,44 +4,47 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Convo Digest · Dan Parii</title>
-  <meta name="description" content="Convo Digest: a Claude Code plugin for local conversation recall. A project by Dan Parii." />
+  <meta name="description" content="A Claude Code plugin that turns finished conversations into a searchable recall index." />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="article" />
   <meta property="og:title" content="Convo Digest · Dan Parii" />
-  <meta property="og:description" content="Convo Digest: a Claude Code plugin for local conversation recall. A project by Dan Parii." />
+  <meta property="og:description" content="A Claude Code plugin that turns finished conversations into a searchable recall index." />
   <meta property="og:image" content="https://pariidandke.github.io/assets/og.png" />
-  <meta property="og:url" content="https://pariidandke.github.io/" />
+  <meta property="og:url" content="https://pariidandke.github.io/projects/convo-digest.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Convo Digest · Dan Parii" />
-  <meta name="twitter:description" content="Convo Digest: a Claude Code plugin for local conversation recall. A project by Dan Parii." />
+  <meta name="twitter:description" content="A Claude Code plugin that turns finished conversations into a searchable recall index." />
   <meta name="twitter:image" content="https://pariidandke.github.io/assets/og.png" />
   <link rel="stylesheet" href="../style.css" />
+  <script>document.documentElement.className = 'js';</script>
+  <script src="../assets/lattice.js" defer></script>
 </head>
-<body class="crt">
-  <div class="scanlines" aria-hidden="true"></div>
+<body>
 
-<main class="project">
-
-  <nav class="backnav">
-    <a href="../index.html"><span class="prompt">pariidan@portfolio:~/projects$</span> cd ..</a>
+<header class="site-header">
+  <a class="wordmark" href="../index.html">Dan Parii</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#publications">Publications</a>
+    <a href="../index.html#projects" aria-current="page">Projects</a>
+    <a href="../about.html">About</a>
   </nav>
+</header>
 
-  <header class="proj-head">
+<main>
+
+  <header class="post-head">
+    <span class="glyph" data-glyph="convo-digest"></span>
     <h1>Convo Digest</h1>
-    <p class="proj-beat"># dev tooling + cost-aware summarization</p>
-
-    <ul class="tags">
-      <li>Developer Tools</li>
-      <li>Claude Code Plugin</li>
-      <li>LLM Summarization</li>
-      <li>Agent Orchestration</li>
-      <li>Context Engineering</li>
-    </ul>
-    <div class="links"><a class="btn" href="https://github.com/pariidanDKE/convo-digest">&gt; view on github</a></div>
+    <p class="post-meta">A Claude Code plugin that turns finished conversations into a searchable recall index.</p>
+    <p class="post-tags"><span>Developer Tools</span> · <span>Claude Code Plugin</span> · <span>LLM Summarization</span> · <span>Agent Orchestration</span> · <span>Context Engineering</span></p>
+    <div class="pills">
+      <a class="pill" href="https://github.com/pariidanDKE/convo-digest">GitHub</a>
+    </div>
   </header>
 
-  <figure class="hero wide">
-    <img src="../assets/convo-digest/flow.png" alt="Convo Digest flow: finished conversations to a searchable recall index, via a background prepare / summarize / index pipeline, then /recall and /digest-archive." loading="lazy" />
+  <figure class="wide diagram">
+    <img src="../assets/convo-digest/flow.svg" alt="Finished conversations on disk, prompted by a session-start nudge, go through a background digest that prepares, summarizes and indexes them into a local recall index, which /recall searches and /digest-archive tidies." width="784" height="400" />
     <figcaption>How it works: finished conversations become a local, searchable recall index.</figcaption>
   </figure>
 
@@ -51,18 +54,26 @@
     <p>It runs entirely locally on your Claude Code subscription: no API key, and nothing leaves the machine. A small project, but a real exercise in balancing product quality against time and cost.</p>
   </section>
 
-  <section class="learned">
-    <h2><span class="comment">// what I learned</span></h2>
-    <ul>
+  <section>
+    <h2>What I learned</h2>
+    <ul class="bullets">
       <li>Keeping summarization cheap (small Haiku agents in a background workflow) is what makes a dev tool pleasant to run rather than costly.</li>
       <li>Downsampling big conversations to a tail-weighted view and expanding on demand under a token budget keeps any single summary from blowing the context.</li>
       <li>A SessionStart hook can only reach you by relaying through the model, so I made the nudge self-healing: it keeps re-surfacing until the backlog is cleared or you opt out.</li>
     </ul>
   </section>
 
-  <footer class="proj-foot">
-    <a href="../index.html"><span class="prompt">pariidan@portfolio:~/projects$</span> cd .. <span class="blink">_</span></a>
-  </footer>
+  <p class="back"><a href="../index.html#projects">← All projects</a></p>
+
 </main>
+
+<footer class="site-footer">
+  <span>Dan Parii © 2026</span>
+  <nav aria-label="Elsewhere">
+    <a href="https://github.com/pariidanDKE">GitHub</a>
+    <a href="https://www.linkedin.com/in/danparii27">LinkedIn</a>
+  </nav>
+</footer>
+
 </body>
 </html>

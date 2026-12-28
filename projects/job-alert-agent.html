@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Job Alert Agent · Dan Parii</title>
+  <meta name="description" content="A daily pipeline that reads job-alert emails, fetches the full descriptions, and has an isolated agent rank them against a profile." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Job Alert Agent · Dan Parii" />
+  <meta property="og:description" content="A daily pipeline that reads job-alert emails, fetches the full descriptions, and has an isolated agent rank them against a profile." />
+  <meta property="og:image" content="https://pariidandke.github.io/assets/og.png" />
+  <meta property="og:url" content="https://pariidandke.github.io/projects/job-alert-agent.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Job Alert Agent · Dan Parii" />
+  <meta name="twitter:description" content="A daily pipeline that reads job-alert emails, fetches the full descriptions, and has an isolated agent rank them against a profile." />
+  <meta name="twitter:image" content="https://pariidandke.github.io/assets/og.png" />
+  <link rel="stylesheet" href="../style.css" />
+  <script>document.documentElement.className = 'js';</script>
+  <script src="../assets/lattice.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="wordmark" href="../index.html">Dan Parii</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#publications">Publications</a>
+    <a href="../index.html#projects" aria-current="page">Projects</a>
+    <a href="../about.html">About</a>
+  </nav>
+</header>
+
+<main>
+
+  <header class="post-head">
+    <span class="glyph" data-glyph="job-alert-agent"></span>
+    <h1>Job Alert Agent</h1>
+    <p class="post-meta">A daily pipeline that reads job-alert emails, fetches the full descriptions, and has an isolated agent rank them against a profile.</p>
+    <p class="post-tags"><span>Agent Pipelines</span> · <span>Gmail API</span> · <span>MongoDB Atlas</span> · <span>GitHub Actions</span> · <span>Codex CLI</span> · <span>Structured Outputs</span></p>
+  </header>
+
+  <figure class="wide diagram">
+    <img src="../assets/job-alert-agent/pipeline.svg" alt="The daily run: Gmail alerts are ingested, enriched with full job descriptions, evaluated by an isolated Codex run that holds no credentials, then validated and stored in MongoDB Atlas." width="784" height="272" />
+    <figcaption>The daily run: trusted Python on both sides, and an agent in the middle that never holds credentials.</figcaption>
+  </figure>
+
+  <section class="prose">
+    <p>Job Alert Agent is a small multi-user pipeline that turns job-alert emails into a short daily report. It reads the alerts through the Gmail API with read-only access, normalizes the job links, fetches each full job description, and stores everything in MongoDB Atlas. A scheduled GitHub Actions run does this every morning, so nothing depends on my laptop being on.</p>
+    <p>The part I cared about most is the boundary around the model. Job descriptions are untrusted text, so the evaluation step runs as a fresh, read-only Codex session that receives a bounded packet of jobs and the active profile, and none of the Gmail, database or vault credentials. It returns schema-constrained JSON; trusted Python then checks the schema and the job IDs, and writes every evaluation and the ranked report in one MongoDB transaction.</p>
+    <p>Credentials get the same care. Gmail and Codex tokens live in MongoDB as authenticated ciphertext, with a single vault key held by GitHub Actions, and the workflow opens the database to the runner&#x27;s IP only for the length of a run. Source adapters are organized by platform, not by company, so a new employer needs code only when its emails or careers pages have a new shape.</p>
+  </section>
+
+  <section>
+    <h2>What I learned</h2>
+    <ul class="bullets">
+      <li>Let the model produce data and let trusted code do the writes: schema-constrained output, validated against the exact job IDs that were sent in, is what makes an agent safe to run unattended.</li>
+      <li>Rotating refresh tokens don&#x27;t share well: using one Codex login on my desktop and in CI invalidated the CI copy, so the hosted run needs its own dedicated login and serialized jobs.</li>
+      <li>Keeping ingestion and evaluation as separate stages means a failed fetch or an old backlog can&#x27;t use up a run, and every evaluation stays tied to the exact profile, rubric and model version that produced it.</li>
+    </ul>
+  </section>
+
+  <p class="back"><a href="../index.html#projects">← All projects</a></p>
+
+</main>
+
+<footer class="site-footer">
+  <span>Dan Parii © 2026</span>
+  <nav aria-label="Elsewhere">
+    <a href="https://github.com/pariidanDKE">GitHub</a>
+    <a href="https://www.linkedin.com/in/danparii27">LinkedIn</a>
+  </nav>
+</footer>
+
+</body>
+</html>

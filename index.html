@@ -3,82 +3,139 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Dan Parii · ~/projects</title>
+  <title>Dan Parii</title>
   <meta name="description" content="Projects and publications in applied ML, LLMs, and AI agents by Dan Parii." />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Dan Parii · ~/projects" />
+  <meta property="og:title" content="Dan Parii" />
   <meta property="og:description" content="Projects and publications in applied ML, LLMs, and AI agents by Dan Parii." />
   <meta property="og:image" content="https://pariidandke.github.io/assets/og.png" />
   <meta property="og:url" content="https://pariidandke.github.io/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Dan Parii · ~/projects" />
+  <meta name="twitter:title" content="Dan Parii" />
   <meta name="twitter:description" content="Projects and publications in applied ML, LLMs, and AI agents by Dan Parii." />
   <meta name="twitter:image" content="https://pariidandke.github.io/assets/og.png" />
   <link rel="stylesheet" href="style.css" />
+  <script>document.documentElement.className = 'js';</script>
+  <script src="assets/lattice.js" defer></script>
 </head>
-<body class="crt">
-  <div class="scanlines" aria-hidden="true"></div>
+<body>
 
-<main class="terminal">
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a href="#publications">Publications</a>
+    <a href="#projects">Projects</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
 
-  <div class="term-line"><span class="prompt">pariidan@portfolio:~$</span> whoami</div>
-  <div class="idline">
-    <img class="avatar" src="assets/me/photo.jpg" alt="Dan Parii" />
-    <div class="idtext">
-      <div class="term-out name">Dan Parii</div>
-      <div class="term-out tagline-line muted">applied ML &amp; AI agents · LLM research</div>
-    </div>
-  </div>
+<main>
 
-  <div class="term-line"><span class="prompt">pariidan@portfolio:~$</span> cat about.txt</div>
-  <div class="term-out">I work between applied AI and research: I build and ship agentic systems, but
-  I like staying close to the models and papers underneath. Published models, multi-agent systems,
-  and privacy-first tooling. Pick a project below to read more.</div>
-  <div class="term-out"><a class="btn" href="about.html">&gt; read more about me</a></div>
+  <section class="intro">
+    <div class="lattice" aria-hidden="true"></div>
+    <h1>Dan Parii</h1>
+    <p class="post-meta">AI Engineer · applied ML, AI agents and LLM research</p>
+  </section>
 
-  <div class="term-line"><span class="prompt">pariidan@portfolio:~$</span> ls -l projects/</div>
-  <div class="listing">
-    <a class="entry" href="projects/gemma-guide.html">
-      <span class="perm">drwxr-xr-x</span><span class="dir">gemma-guide/</span><span class="beat">creative multimodal tool-use</span>
-    </a>
-    <a class="entry" href="projects/rollm.html">
-      <span class="perm">drwxr-xr-x</span><span class="dir">rollm/</span><span class="beat">a published model + training internals</span>
-    </a>
-    <a class="entry" href="projects/hermes-curator.html">
-      <span class="perm">drwxr-xr-x</span><span class="dir">hermes-curator/</span><span class="beat">production agent orchestration + safety</span>
-    </a>
-    <a class="entry" href="projects/tunemap.html">
-      <span class="perm">drwxr-xr-x</span><span class="dir">tunemap/</span><span class="beat">fine-tuning + adapter serving</span>
-    </a>
-    <a class="entry" href="projects/chattrace.html">
-      <span class="perm">drwxr-xr-x</span><span class="dir">chattrace/</span><span class="beat">local, privacy-preserving RAG</span>
-    </a>
-    <a class="entry" href="projects/convo-digest.html">
-      <span class="perm">drwxr-xr-x</span><span class="dir">convo-digest/</span><span class="beat">dev tooling + cost-aware summarization</span>
-    </a>
-  </div>
+  <section class="prose">
+    <p>I&#x27;m an AI Engineer at Uffective, where I build production agentic systems: an in-house agent on our platform, and an MCP server that opens the product to external agents.</p>
+    <p>I work between applied AI and research. I build and ship agents, but I like staying close to the models and papers underneath: I&#x27;ve co-authored two papers, and trained and published a 1B Romanian language model under OpenLLM-Ro. <a href="about.html">More about me</a>.</p>
+  </section>
 
-  <div class="term-line"><span class="prompt">pariidan@portfolio:~$</span> cat publications.txt</div>
-  <div class="pubs">
-    <div class="pub">
-      <div class="pub-title"><a href="pubs/pii-unlearning.html">Machine Unlearning of PII in LLMs</a></div>
-      <div class="pub-venue"><span class="pub-co">SURF</span> · NLLP 2025 · ACL Anthology</div>
-      <div class="pub-desc">Techniques for making a language model forget specific private information it had memorized, evaluated on a synthetic PII dataset I generated myself.</div>
-      <ul class="tags pub-tags"><li>Machine Unlearning</li><li>LLMs</li><li>Privacy / PII</li><li>NLP</li><li>PyTorch</li></ul>
-    </div>
-    <div class="pub">
-      <div class="pub-title"><a href="pubs/printhead-survival.html">Predicting the Lifespan of Industrial Printheads with Survival Analysis</a></div>
-      <div class="pub-venue"><span class="pub-co">Canon</span> · IEEE ICPS 2025</div>
-      <div class="pub-desc">Applied machine learning on real historical printer data, using survival analysis to predict component lifespan accurately enough to publish.</div>
-      <ul class="tags pub-tags"><li>Survival Analysis</li><li>Predictive Maintenance</li><li>Applied ML</li><li>ETL</li></ul>
-    </div>
-  </div>
+  <section id="publications">
+    <h2>Publications</h2>
+    <ul class="rows">
+      <li><a class="row" href="pubs/pii-unlearning.html">
+        <span class="row-label">NLLP 2025 <small>SURF</small></span>
+        <span class="row-body">
+          <span class="row-title">Machine Unlearning of PII in LLMs</span>
+          <span class="row-sub">Techniques for making a language model forget specific private information it had memorized, evaluated on a synthetic PII dataset I generated myself.</span>
+        </span>
+        <span class="glyph glyph-mini" data-glyph="pii-unlearning"></span>
+      </a></li>
+      <li><a class="row" href="pubs/printhead-survival.html">
+        <span class="row-label">IEEE ICPS 2025 <small>Canon</small></span>
+        <span class="row-body">
+          <span class="row-title">Predicting the Lifespan of Industrial Printheads with Survival Analysis</span>
+          <span class="row-sub">Applied machine learning on real historical printer data, using survival analysis to predict component lifespan accurately enough to publish.</span>
+        </span>
+        <span class="glyph glyph-mini" data-glyph="printhead-survival"></span>
+      </a></li>
+    </ul>
+  </section>
 
-  <div class="term-line"><span class="prompt">pariidan@portfolio:~$</span> <a class="ext" href="https://github.com/pariidanDKE">cd ~/github</a></div>
-  <div class="term-line same"><span class="prompt">pariidan@portfolio:~$</span> <a class="ext" href="https://www.linkedin.com/in/danparii27">cd ~/linkedin</a></div>
-  <div class="term-line cursor"><span class="prompt">pariidan@portfolio:~$</span> <span class="blink">_</span></div>
+  <section id="projects">
+    <h2>Projects</h2>
+    <ul class="rows">
+      <li><a class="row" href="projects/gemma-guide.html">
+        <span class="row-label">Multimodal</span>
+        <span class="row-body">
+          <span class="row-title">Gemma Guide</span>
+          <span class="row-sub">A blind-first navigation assistant that gives Gemma depth and segmentation tools, so it can reason about where things are.</span>
+        </span>
+        <span class="glyph glyph-mini" data-glyph="gemma-guide"></span>
+      </a></li>
+      <li><a class="row" href="projects/rollm.html">
+        <span class="row-label">Model training</span>
+        <span class="row-body">
+          <span class="row-title">RoLLM</span>
+          <span class="row-sub">A 1B Llama taught Romanian through continual pretraining, published under OpenLLM-Ro.</span>
+        </span>
+        <span class="glyph glyph-mini" data-glyph="rollm"></span>
+      </a></li>
+      <li><a class="row" href="projects/hermes-curator.html">
+        <span class="row-label">Agents</span>
+        <span class="row-body">
+          <span class="row-title">Hermes Curator</span>
+          <span class="row-sub">A personal YouTube curator: an orchestrator agent, tightly guarded subagents, and a knowledge base that compounds over time.</span>
+        </span>
+        <span class="glyph glyph-mini" data-glyph="hermes-curator"></span>
+      </a></li>
+      <li><a class="row" href="projects/tunemap.html">
+        <span class="row-label">Fine-tuning</span>
+        <span class="row-body">
+          <span class="row-title">TuneMap</span>
+          <span class="row-sub">My Apple Music library as a knowledge graph, queried in plain English through a fine-tuned LoRA adapter served with vLLM.</span>
+        </span>
+        <span class="glyph glyph-mini" data-glyph="tunemap"></span>
+      </a></li>
+      <li><a class="row" href="projects/chattrace.html">
+        <span class="row-label">RAG</span>
+        <span class="row-body">
+          <span class="row-title">ChatTrace</span>
+          <span class="row-sub">Question answering over my own chat history, running entirely locally through Ollama.</span>
+        </span>
+        <span class="glyph glyph-mini" data-glyph="chattrace"></span>
+      </a></li>
+      <li><a class="row" href="projects/convo-digest.html">
+        <span class="row-label">Dev tooling</span>
+        <span class="row-body">
+          <span class="row-title">Convo Digest</span>
+          <span class="row-sub">A Claude Code plugin that turns finished conversations into a searchable recall index.</span>
+        </span>
+        <span class="glyph glyph-mini" data-glyph="convo-digest"></span>
+      </a></li>
+      <li><a class="row" href="projects/job-alert-agent.html">
+        <span class="row-label">Dev tooling</span>
+        <span class="row-body">
+          <span class="row-title">Job Alert Agent</span>
+          <span class="row-sub">A daily pipeline that reads job-alert emails, fetches the full descriptions, and has an isolated agent rank them against a profile.</span>
+        </span>
+        <span class="glyph glyph-mini" data-glyph="job-alert-agent"></span>
+      </a></li>
+    </ul>
+  </section>
 
 </main>
+
+<footer class="site-footer">
+  <span>Dan Parii © 2026</span>
+  <nav aria-label="Elsewhere">
+    <a href="https://github.com/pariidanDKE">GitHub</a>
+    <a href="https://www.linkedin.com/in/danparii27">LinkedIn</a>
+  </nav>
+</footer>
+
 </body>
 </html>

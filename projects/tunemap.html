@@ -4,46 +4,48 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>TuneMap · Dan Parii</title>
-  <meta name="description" content="TuneMap: fine-tuning + adapter serving. A project by Dan Parii." />
+  <meta name="description" content="My Apple Music library as a knowledge graph, queried in plain English through a fine-tuned LoRA adapter served with vLLM." />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="article" />
   <meta property="og:title" content="TuneMap · Dan Parii" />
-  <meta property="og:description" content="TuneMap: fine-tuning + adapter serving. A project by Dan Parii." />
+  <meta property="og:description" content="My Apple Music library as a knowledge graph, queried in plain English through a fine-tuned LoRA adapter served with vLLM." />
   <meta property="og:image" content="https://pariidandke.github.io/assets/og.png" />
-  <meta property="og:url" content="https://pariidandke.github.io/" />
+  <meta property="og:url" content="https://pariidandke.github.io/projects/tunemap.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="TuneMap · Dan Parii" />
-  <meta name="twitter:description" content="TuneMap: fine-tuning + adapter serving. A project by Dan Parii." />
+  <meta name="twitter:description" content="My Apple Music library as a knowledge graph, queried in plain English through a fine-tuned LoRA adapter served with vLLM." />
   <meta name="twitter:image" content="https://pariidandke.github.io/assets/og.png" />
   <link rel="stylesheet" href="../style.css" />
+  <script>document.documentElement.className = 'js';</script>
+  <script src="../assets/lattice.js" defer></script>
 </head>
-<body class="crt">
-  <div class="scanlines" aria-hidden="true"></div>
+<body>
 
-<main class="project">
-
-  <nav class="backnav">
-    <a href="../index.html"><span class="prompt">pariidan@portfolio:~/projects$</span> cd ..</a>
+<header class="site-header">
+  <a class="wordmark" href="../index.html">Dan Parii</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#publications">Publications</a>
+    <a href="../index.html#projects" aria-current="page">Projects</a>
+    <a href="../about.html">About</a>
   </nav>
+</header>
 
-  <header class="proj-head">
+<main>
+
+  <header class="post-head">
+    <span class="glyph" data-glyph="tunemap"></span>
     <h1>TuneMap</h1>
-    <p class="proj-beat"># fine-tuning + adapter serving</p>
-
-    <ul class="tags">
-      <li>Fine-Tuning</li>
-      <li>LoRA / PEFT</li>
-      <li>vLLM</li>
-      <li>Text-to-Cypher</li>
-      <li>LLM Evaluation</li>
-      <li>Knowledge Graphs</li>
-    </ul>
-    <div class="links"><a class="btn" href="https://github.com/pariidanDKE/TuneMap">&gt; view on github</a></div>
+    <p class="post-meta">My Apple Music library as a knowledge graph, queried in plain English through a fine-tuned LoRA adapter served with vLLM.</p>
+    <p class="post-tags"><span>Fine-Tuning</span> · <span>LoRA / PEFT</span> · <span>vLLM</span> · <span>Text-to-Cypher</span> · <span>LLM Evaluation</span> · <span>Knowledge Graphs</span></p>
+    <div class="pills">
+      <a class="pill" href="https://github.com/pariidanDKE/TuneMap">GitHub</a>
+    </div>
   </header>
 
-  <figure class="hero wide">
-    <img src="../assets/tunemap/architecture.png" alt="System architecture." loading="lazy" />
-    <figcaption>System architecture.</figcaption>
+  <figure class="wide diagram">
+    <img src="../assets/tunemap/system.svg" alt="How TuneMap answers a question: an orchestrator agent calls a Cypher agent and a graph visualizer agent as needed. Both write their queries through one fine-tuned LoRA adapter served in vLLM, and the queries run on the music knowledge graph in Neo4j. The result is a text answer plus an interactive graph." width="784" height="440" />
+    <figcaption>Both subagents write their Cypher through the same fine-tuned adapter, loaded only when a query needs it.</figcaption>
   </figure>
 
   <section class="prose">
@@ -52,25 +54,31 @@
     <p>The adapter is deployed as a specialist subagent, called on demand by a main conversational agent that handles the dialogue.</p>
   </section>
 
-  <section class="gallery">
-    <figure class="wide">
-      <img src="../assets/tunemap/graph-query.png" alt="A natural-language question rendered as the exact subgraph behind the answer." loading="lazy" />
-      <figcaption>A natural-language question rendered as the exact subgraph behind the answer.</figcaption>
-    </figure>
-  </section>
+  <figure class="wide">
+    <img src="../assets/tunemap/graph-query.png" alt="A natural-language question rendered as the exact subgraph behind the answer." width="1547" height="1024" loading="lazy" />
+    <figcaption>A natural-language question rendered as the exact subgraph behind the answer.</figcaption>
+  </figure>
 
-  <section class="learned">
-    <h2><span class="comment">// what I learned</span></h2>
-    <ul>
+  <section>
+    <h2>What I learned</h2>
+    <ul class="bullets">
       <li>Agents can lean on knowledge graphs: translate natural language to Cypher with a specialist model instead of forcing one model to do everything.</li>
       <li>The way vLLM plugs in adapters per-request means you can design genuinely complex systems mixing specialist and generalist models, all at low latency.</li>
       <li>I fine-tuned the model on vast.ai (my own compute was busy): cheap, but a hassle to set everything up on a fresh disk.</li>
     </ul>
   </section>
 
-  <footer class="proj-foot">
-    <a href="../index.html"><span class="prompt">pariidan@portfolio:~/projects$</span> cd .. <span class="blink">_</span></a>
-  </footer>
+  <p class="back"><a href="../index.html#projects">← All projects</a></p>
+
 </main>
+
+<footer class="site-footer">
+  <span>Dan Parii © 2026</span>
+  <nav aria-label="Elsewhere">
+    <a href="https://github.com/pariidanDKE">GitHub</a>
+    <a href="https://www.linkedin.com/in/danparii27">LinkedIn</a>
+  </nav>
+</footer>
+
 </body>
 </html>

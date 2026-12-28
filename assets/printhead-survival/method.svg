@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 784 296" width="784" height="296" role="img" aria-label="The method in order: printhead data feeds five survival models (Kaplan-Meier, Cox proportional hazards, Weibull accelerated failure time, random survival forest, gradient boosting); their estimates are calibrated with isotonic regression, aggregated into an expected number of failures, and validated across multiple time windows against real-world ground truth and an industry-standard baseline.">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#9b9794" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+      .box { fill: #fff; stroke: #d9d8d5; stroke-width: 1.25; }
+      .t { font-size: 13.5px; font-weight: 500; fill: #262626; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #6b6866; text-anchor: middle; }
+      .flow { fill: none; stroke: #9b9794; stroke-width: 1.5; marker-end: url(#arr); }
+    </style>
+  </defs>
+  <rect x="-12" y="-12" width="784" height="296" fill="#fff"/>
+
+  <!-- five models, one group -->
+  <rect x="140" y="0" width="200" height="272" rx="14" fill="#f6f6f5"/>
+  <text x="240" y="25" class="s">Five survival models</text>
+  <rect class="box" x="147" y="40" width="186" height="38" rx="10"/><text x="240" y="63.5" class="t">Kaplan-Meier</text>
+  <rect class="box" x="147" y="86" width="186" height="38" rx="10"/><text x="240" y="109.5" class="t">Cox proportional hazards</text>
+  <rect class="box" x="147" y="132" width="186" height="38" rx="10"/><text x="240" y="155.5" class="t">Weibull AFT</text>
+  <rect class="box" x="147" y="178" width="186" height="38" rx="10"/><text x="240" y="201.5" class="t">Random survival forest</text>
+  <rect class="box" x="147" y="224" width="186" height="38" rx="10"/><text x="240" y="247.5" class="t">Gradient boosting</text>
+
+  <!-- steps -->
+  <rect class="box" x="0" y="100" width="118" height="72" rx="10"/>
+  <text x="59" y="125" class="t">Printhead data</text><text x="59" y="144" class="s">Canon production</text><text x="59" y="159" class="s">printheads</text>
+  <rect class="box" x="362" y="100" width="118" height="72" rx="10"/>
+  <text x="421" y="125" class="t">Calibrate</text><text x="421" y="144" class="s">isotonic</text><text x="421" y="159" class="s">regression</text>
+  <rect class="box" x="502" y="100" width="118" height="72" rx="10"/>
+  <text x="561" y="125" class="t">Aggregate</text><text x="561" y="144" class="s">expected number</text><text x="561" y="159" class="s">of failures</text>
+  <rect class="box" x="642" y="100" width="118" height="72" rx="10"/>
+  <text x="701" y="125" class="t">Validate</text><text x="701" y="144" class="s">multiple</text><text x="701" y="159" class="s">time windows</text>
+  <rect class="box" x="642" y="0" width="118" height="72" rx="10"/>
+  <text x="701" y="32" class="t">Ground truth</text><text x="701" y="52" class="s">real-world data</text>
+  <rect class="box" x="642" y="200" width="118" height="72" rx="10"/>
+  <text x="701" y="232" class="t">Baseline</text><text x="701" y="252" class="s">industry standard</text>
+
+  <!-- flow -->
+  <path class="flow" d="M122 136 H136"/>
+  <path class="flow" d="M344 136 H358"/>
+  <path class="flow" d="M484 136 H498"/>
+  <path class="flow" d="M624 136 H638"/>
+  <path class="flow" d="M701 76 V96"/>
+  <path class="flow" d="M701 196 V176"/>
+</svg>

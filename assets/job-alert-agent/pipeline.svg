@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 784 272" width="784" height="272" role="img" aria-label="The daily run: Gmail alerts are ingested, enriched with full job descriptions, evaluated by an isolated Codex run that holds no credentials, then validated and stored in MongoDB Atlas.">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#9b9794" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+      .box { fill: #fff; stroke: #d9d8d5; stroke-width: 1.25; }
+      .t { font-size: 13.5px; font-weight: 500; fill: #262626; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #6b6866; text-anchor: middle; }
+      .flow { fill: none; stroke: #9b9794; stroke-width: 1.5; marker-end: url(#arr); }
+      .note { font-size: 11.5px; fill: #6b6866; }
+    </style>
+  </defs>
+  <rect x="-12" y="-12" width="784" height="272" fill="#fff"/>
+
+  <!-- trusted store -->
+  <rect x="157" y="168" width="603" height="72" rx="10" fill="#f6f6f5"/>
+  <text x="177" y="199" class="t" style="text-anchor:start">MongoDB Atlas</text>
+  <text x="177" y="219" class="s" style="text-anchor:start">jobs · profile versions · evaluations · daily reports · encrypted credential vault</text>
+
+  <!-- scheduler -->
+  <rect x="0" y="168" width="132" height="72" rx="10" fill="none" stroke="#d9d8d5" stroke-width="1.25" stroke-dasharray="3 5"/>
+  <text x="66" y="199" class="t">GitHub Actions</text>
+  <text x="66" y="219" class="s">runs every morning</text>
+
+  <!-- the fence around the agent -->
+  <rect x="461" y="-2" width="152" height="92" rx="14" fill="none" stroke="#f2a93b" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round"/>
+  <text x="537" y="112" class="note" style="text-anchor:middle; fill:#a8700f">no credentials · read-only</text>
+
+  <!-- steps -->
+  <g>
+    <rect class="box" x="0" y="8" width="132" height="72" rx="10"/>
+    <text x="66" y="40" class="t">Gmail alerts</text><text x="66" y="60" class="s">read-only access</text>
+    <rect class="box" x="157" y="8" width="132" height="72" rx="10"/>
+    <text x="223" y="40" class="t">Ingest</text><text x="223" y="60" class="s">normalize, dedupe</text>
+    <rect class="box" x="314" y="8" width="132" height="72" rx="10"/>
+    <text x="380" y="40" class="t">Enrich</text><text x="380" y="60" class="s">full descriptions</text>
+    <rect class="box" x="471" y="8" width="132" height="72" rx="10"/>
+    <text x="537" y="40" class="t">Evaluate</text><text x="537" y="60" class="s">isolated Codex run</text>
+    <rect class="box" x="628" y="8" width="132" height="72" rx="10"/>
+    <text x="694" y="40" class="t">Validate + store</text><text x="694" y="60" class="s">schema, job IDs</text>
+  </g>
+
+  <!-- flow -->
+  <path class="flow" d="M136 44 H153"/>
+  <path class="flow" d="M293 44 H310"/>
+  <path class="flow" d="M450 44 H459"/>
+  <path class="flow" d="M615 44 H624"/>
+  <path class="flow" d="M223 84 V164"/>
+  <path class="flow" d="M380 84 V164" style="marker-start:url(#arr)"/>
+  <path class="flow" d="M694 84 V164"/>
+  <path class="flow" d="M537 164 V122"/>
+  <text x="546" y="148" class="note">job packet</text>
+  <path d="M66 164 V84" fill="none" stroke="#9b9794" stroke-width="1.5" stroke-dasharray="3 5"/>
+</svg>

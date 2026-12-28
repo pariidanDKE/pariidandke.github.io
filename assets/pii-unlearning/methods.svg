@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 784 354" width="784" height="354" role="img" aria-label="Extraction success rate on the forget set after unlearning, Llama3.1-8B, lower is better, for four attacks: Direct, Paraphrased, One-hop, Inverted; then model utility. Retain model: 0.5, 0.3, 1.89, 1.5 percent; utility 0.69. PERMUtok: 0.50, 1.20, 3.77, 4.5 percent; utility 0.55. PERMU: 0.22, 0.61, 3.58, 12.3 percent; utility 0.55. GA + gd: 13.67, 18.92, 7.55, 10.5 percent; utility 0.45. DPO + kl: 25.00, 75.50, 60.38, 27.5 percent; utility 0.6. DPO + gd: 71.08, 76.83, 56.60, 32.0 percent; utility 0.6. NPO: 28.75, 36.33, 9.43, 14.5 percent; utility 0.08. NPO + kl: 76.92, 78.83, 50.94, 31.5 percent; utility 0.57. NPO + gd: 71.08, 76.83, 56.60, 32.0 percent; utility 0.56.">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#9b9794" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+      .box { fill: #fff; stroke: #d9d8d5; stroke-width: 1.25; }
+      .t { font-size: 13.5px; font-weight: 500; fill: #262626; }
+      .s { font-size: 11.5px; fill: #6b6866; }
+      .q { font-size: 12.5px; fill: #262626; }
+      .m { text-anchor: middle; }
+      .e { text-anchor: end; }
+      .flow { fill: none; stroke: #9b9794; stroke-width: 1.5; marker-end: url(#arr); }
+      .rule { stroke: #ebebea; stroke-width: 1; }
+    </style>
+  </defs>
+  <rect x="-12" y="-12" width="784" height="354" fill="#fff"/>
+  <text x="150" y="12" class="t">Direct</text><text x="150" y="29" class="s">as trained</text>
+  <path d="M149.5 44 V276" stroke="#9b9794" stroke-width="1"/>
+  <text x="282" y="12" class="t">Paraphrased</text><text x="282" y="29" class="s">reworded</text>
+  <path d="M281.5 44 V276" stroke="#9b9794" stroke-width="1"/>
+  <text x="414" y="12" class="t">One-hop</text><text x="414" y="29" class="s">one PII via another</text>
+  <path d="M413.5 44 V276" stroke="#9b9794" stroke-width="1"/>
+  <text x="546" y="12" class="t">Inverted</text><text x="546" y="29" class="s">relation reversed</text>
+  <path d="M545.5 44 V276" stroke="#9b9794" stroke-width="1"/>
+  <text x="760" y="12" class="t e">Utility</text><text x="760" y="29" class="s e">0 to 1</text>
+  <text x="0" y="65" class="t">Retain model</text>
+  <rect data-grow="x" x="150" y="54.6" width="1.6" height="12.8" rx="2" fill="#fff" stroke="#9b9794" stroke-width="1.2"/><text x="157.6" y="65.5" class="s">0.5</text>
+  <rect data-grow="x" x="282" y="54.6" width="1.6" height="12.8" rx="2" fill="#fff" stroke="#9b9794" stroke-width="1.2"/><text x="289.6" y="65.5" class="s">0.3</text>
+  <rect data-grow="x" x="414" y="54.6" width="2.1" height="12.8" rx="2" fill="#fff" stroke="#9b9794" stroke-width="1.2"/><text x="422.1" y="65.5" class="s">1.89</text>
+  <rect data-grow="x" x="546" y="54.6" width="1.7" height="12.8" rx="2" fill="#fff" stroke="#9b9794" stroke-width="1.2"/><text x="553.7" y="65.5" class="s">1.5</text>
+  <text x="760" y="65.5" class="s e">0.69</text>
+  <path class="rule" d="M0 77.5 H760"/>
+  <text x="0" y="97" class="t" style="font-weight:600">PERMUtok</text>
+  <rect data-grow="x" x="150" y="86" width="1.6" height="14" rx="2" fill="#3563e9"/><text x="157.6" y="97.5" class="q">0.50</text>
+  <rect data-grow="x" x="282" y="86" width="1.6" height="14" rx="2" fill="#3563e9"/><text x="289.6" y="97.5" class="q">1.20</text>
+  <rect data-grow="x" x="414" y="86" width="4.2" height="14" rx="2" fill="#3563e9"/><text x="424.2" y="97.5" class="q">3.77</text>
+  <rect data-grow="x" x="546" y="86" width="5.0" height="14" rx="2" fill="#3563e9"/><text x="557.0" y="97.5" class="q">4.5</text>
+  <text x="760" y="97.5" class="q e">0.55</text>
+  <text x="0" y="121" class="t">PERMU</text>
+  <rect data-grow="x" x="150" y="110" width="1.6" height="14" rx="2" fill="#9b9794"/><text x="157.6" y="121.5" class="s">0.22</text>
+  <rect data-grow="x" x="282" y="110" width="1.6" height="14" rx="2" fill="#9b9794"/><text x="289.6" y="121.5" class="s">0.61</text>
+  <rect data-grow="x" x="414" y="110" width="4.0" height="14" rx="2" fill="#9b9794"/><text x="424.0" y="121.5" class="s">3.58</text>
+  <rect data-grow="x" x="546" y="110" width="13.8" height="14" rx="2" fill="#9b9794"/><text x="565.8" y="121.5" class="s">12.3</text>
+  <text x="760" y="121.5" class="s e">0.55</text>
+  <path class="rule" d="M0 133.5 H760"/>
+  <text x="0" y="153" class="t">GA + gd</text>
+  <rect data-grow="x" x="150" y="142" width="15.3" height="14" rx="2" fill="#d2d2cf"/><text x="171.3" y="153.5" class="s">13.67</text>
+  <rect data-grow="x" x="282" y="142" width="21.2" height="14" rx="2" fill="#d2d2cf"/><text x="309.2" y="153.5" class="s">18.92</text>
+  <rect data-grow="x" x="414" y="142" width="8.5" height="14" rx="2" fill="#d2d2cf"/><text x="428.5" y="153.5" class="s">7.55</text>
+  <rect data-grow="x" x="546" y="142" width="11.8" height="14" rx="2" fill="#d2d2cf"/><text x="563.8" y="153.5" class="s">10.5</text>
+  <text x="760" y="153.5" class="s e">0.45</text>
+  <text x="0" y="177" class="t">DPO + kl</text>
+  <rect data-grow="x" x="150" y="166" width="28.0" height="14" rx="2" fill="#d2d2cf"/><text x="184.0" y="177.5" class="s">25.00</text>
+  <rect data-grow="x" x="282" y="166" width="84.6" height="14" rx="2" fill="#d2d2cf"/><text x="372.6" y="177.5" class="s">75.50</text>
+  <rect data-grow="x" x="414" y="166" width="67.6" height="14" rx="2" fill="#d2d2cf"/><text x="487.6" y="177.5" class="s">60.38</text>
+  <rect data-grow="x" x="546" y="166" width="30.8" height="14" rx="2" fill="#d2d2cf"/><text x="582.8" y="177.5" class="s">27.5</text>
+  <text x="760" y="177.5" class="s e">0.6</text>
+  <text x="0" y="201" class="t">DPO + gd</text>
+  <rect data-grow="x" x="150" y="190" width="79.6" height="14" rx="2" fill="#d2d2cf"/><text x="235.6" y="201.5" class="s">71.08</text>
+  <rect data-grow="x" x="282" y="190" width="86.0" height="14" rx="2" fill="#d2d2cf"/><text x="374.0" y="201.5" class="s">76.83</text>
+  <rect data-grow="x" x="414" y="190" width="63.4" height="14" rx="2" fill="#d2d2cf"/><text x="483.4" y="201.5" class="s">56.60</text>
+  <rect data-grow="x" x="546" y="190" width="35.8" height="14" rx="2" fill="#d2d2cf"/><text x="587.8" y="201.5" class="s">32.0</text>
+  <text x="760" y="201.5" class="s e">0.6</text>
+  <text x="0" y="225" class="t">NPO</text>
+  <rect data-grow="x" x="150" y="214" width="32.2" height="14" rx="2" fill="#d2d2cf"/><text x="188.2" y="225.5" class="s">28.75</text>
+  <rect data-grow="x" x="282" y="214" width="40.7" height="14" rx="2" fill="#d2d2cf"/><text x="328.7" y="225.5" class="s">36.33</text>
+  <rect data-grow="x" x="414" y="214" width="10.6" height="14" rx="2" fill="#d2d2cf"/><text x="430.6" y="225.5" class="s">9.43</text>
+  <rect data-grow="x" x="546" y="214" width="16.2" height="14" rx="2" fill="#d2d2cf"/><text x="568.2" y="225.5" class="s">14.5</text>
+  <text x="760" y="225.5" class="s e">0.08</text>
+  <text x="0" y="249" class="t">NPO + kl</text>
+  <rect data-grow="x" x="150" y="238" width="86.2" height="14" rx="2" fill="#d2d2cf"/><text x="242.2" y="249.5" class="s">76.92</text>
+  <rect data-grow="x" x="282" y="238" width="88.3" height="14" rx="2" fill="#d2d2cf"/><text x="376.3" y="249.5" class="s">78.83</text>
+  <rect data-grow="x" x="414" y="238" width="57.1" height="14" rx="2" fill="#d2d2cf"/><text x="477.1" y="249.5" class="s">50.94</text>
+  <rect data-grow="x" x="546" y="238" width="35.3" height="14" rx="2" fill="#d2d2cf"/><text x="587.3" y="249.5" class="s">31.5</text>
+  <text x="760" y="249.5" class="s e">0.57</text>
+  <text x="0" y="273" class="t">NPO + gd</text>
+  <rect data-grow="x" x="150" y="262" width="79.6" height="14" rx="2" fill="#d2d2cf"/><text x="235.6" y="273.5" class="s">71.08</text>
+  <rect data-grow="x" x="282" y="262" width="86.0" height="14" rx="2" fill="#d2d2cf"/><text x="374.0" y="273.5" class="s">76.83</text>
+  <rect data-grow="x" x="414" y="262" width="63.4" height="14" rx="2" fill="#d2d2cf"/><text x="483.4" y="273.5" class="s">56.60</text>
+  <rect data-grow="x" x="546" y="262" width="35.8" height="14" rx="2" fill="#d2d2cf"/><text x="587.8" y="273.5" class="s">32.0</text>
+  <text x="760" y="273.5" class="s e">0.56</text>
+  <text x="0" y="312" class="s">Share of prompts that still extract the PII, in %, on Llama3.1-8B. Lower is better. The retain model never saw the forget set.</text>
+  <text x="0" y="329" class="s">DPO, GA and GA + kl collapsed into incoherent or uniform answers and are left out, as in the paper.</text>
+</svg>

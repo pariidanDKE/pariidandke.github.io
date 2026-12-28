@@ -5,66 +5,89 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Predicting the Lifespan of Industrial Printheads with Survival Analysis · Dan Parii</title>
   <meta name="description" content="Predicting the Lifespan of Industrial Printheads with Survival Analysis (Canon, IEEE ICPS 2025). A publication by Dan Parii." />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="article" />
   <meta property="og:title" content="Predicting the Lifespan of Industrial Printheads with Survival Analysis · Dan Parii" />
   <meta property="og:description" content="Predicting the Lifespan of Industrial Printheads with Survival Analysis (Canon, IEEE ICPS 2025). A publication by Dan Parii." />
   <meta property="og:image" content="https://pariidandke.github.io/assets/og.png" />
-  <meta property="og:url" content="https://pariidandke.github.io/" />
+  <meta property="og:url" content="https://pariidandke.github.io/pubs/printhead-survival.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Predicting the Lifespan of Industrial Printheads with Survival Analysis · Dan Parii" />
   <meta name="twitter:description" content="Predicting the Lifespan of Industrial Printheads with Survival Analysis (Canon, IEEE ICPS 2025). A publication by Dan Parii." />
   <meta name="twitter:image" content="https://pariidandke.github.io/assets/og.png" />
   <link rel="stylesheet" href="../style.css" />
+  <script>document.documentElement.className = 'js';</script>
+  <script src="../assets/lattice.js" defer></script>
 </head>
-<body class="crt">
-  <div class="scanlines" aria-hidden="true"></div>
+<body>
 
-<main class="project">
-
-  <nav class="backnav">
-    <a href="../index.html"><span class="prompt">pariidan@portfolio:~/publications$</span> cd ..</a>
+<header class="site-header">
+  <a class="wordmark" href="../index.html">Dan Parii</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#publications" aria-current="page">Publications</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="../about.html">About</a>
   </nav>
+</header>
 
-  <header class="proj-head">
+<main>
+
+  <header class="post-head">
+    <span class="glyph" data-glyph="printhead-survival"></span>
     <h1>Predicting the Lifespan of Industrial Printheads with Survival Analysis</h1>
-    <p class="proj-beat"><span class="pub-co">Canon</span> · IEEE ICPS 2025</p>
-    <p class="authors">Dan Parii, E. Janssen, G. Tang, C. Kouzinopoulos, M. Pietrasik</p>
-    <ul class="tags">
-      <li>Survival Analysis</li>
-      <li>Predictive Maintenance</li>
-      <li>Applied ML</li>
-      <li>ETL</li>
-    </ul>
-    <div class="links"><a class="btn" href="https://ieeexplore.ieee.org/document/11087918">&gt; view paper</a></div>
+    <p class="post-meta">Dan Parii, E. Janssen, G. Tang, C. Kouzinopoulos, M. Pietrasik</p>
+    <p class="post-meta">Canon · IEEE ICPS 2025</p>
+    <p class="post-tags"><span>Survival Analysis</span> · <span>Predictive Maintenance</span> · <span>Applied ML</span> · <span>ETL</span></p>
+    <div class="pills">
+      <a class="pill" href="https://ieeexplore.ieee.org/document/11087918">Paper</a>
+    </div>
   </header>
 
-  <section class="abstract">
-    <h2><span class="comment">// abstract</span></h2>
+  <section>
+    <h2>Abstract</h2>
     <p>Accurately predicting the lifespan of critical device components is essential for maintenance planning and production optimization, making it a topic of significant interest in both academia and industry. In this work, we investigate the use of survival analysis for predicting the lifespan of production printheads developed by Canon Production Printing. Specifically, we focus on the application of five techniques to estimate survival probabilities and failure rates: the Kaplan-Meier estimator, Cox proportional hazard model, Weibull accelerated failure time model, random survival forest, and gradient boosting. The resulting estimates are further refined using isotonic regression and subsequently aggregated to determine the expected number of failures. The predictions are then validated against real-world ground truth data across multiple time windows to assess model reliability. Our quantitative evaluation using three performance metrics demonstrates that survival analysis outperforms industry-standard baseline methods for printhead lifespan prediction.</p>
   </section>
 
-  <section class="learned">
-    <h2><span class="comment">// key results</span></h2>
-    <ul>
+  <figure class="wide diagram">
+    <img src="../assets/printhead-survival/method.svg" alt="The method in order: printhead data feeds five survival models (Kaplan-Meier, Cox proportional hazards, Weibull accelerated failure time, random survival forest, gradient boosting); their estimates are calibrated with isotonic regression, aggregated into an expected number of failures, and validated across multiple time windows against real-world ground truth and an industry-standard baseline." width="784" height="296" />
+    <figcaption>From printhead data to an expected number of failures, checked against what actually happened.</figcaption>
+  </figure>
+
+  <section>
+    <h2>Key results</h2>
+    <ul class="bullets">
       <li>Survival analysis outperforms the industry-standard baseline for printhead lifespan prediction, with most configurations under the 10% error target (Cox PH best, ~3.6% MAPE).</li>
       <li>Calibration substantially improves accuracy for several models: Kaplan-Meier dropped from ~11% to ~5.5% MAPE.</li>
       <li>A key finding: strong scores on standard survival metrics (concordance index, integrated Brier score) did not translate into accurate aggregate failure-count predictions.</li>
     </ul>
   </section>
 
-  <section class="learned">
-    <h2><span class="comment">// my role</span></h2>
-    <ul>
+  <figure class="wide diagram">
+    <img src="../assets/printhead-survival/results.svg" alt="Approximate MAPE against the 10% error target. Cox PH: about 3.6%, the best result. Kaplan-Meier: about 11% before calibration and about 5.5% after." width="784" height="244" loading="lazy" />
+    <figcaption>Calibration takes Kaplan-Meier from above the 10% error target to below it; Cox PH does best.</figcaption>
+  </figure>
+
+  <section>
+    <h2>My role</h2>
+    <ul class="bullets">
       <li>Built the ETL pipeline pulling from a ClickHouse database, cleaning and reshaping data into an ML-friendly table with expert input.</li>
       <li>Explored predictive-modelling avenues against data quality and selected survival analysis as the right fit.</li>
       <li>Calibrated failure probabilities and fit a Weibull CDF to extrapolate to unseen lifespans; communicated progress via data storytelling.</li>
     </ul>
   </section>
 
-  <footer class="proj-foot">
-    <a href="../index.html"><span class="prompt">pariidan@portfolio:~/publications$</span> cd .. <span class="blink">_</span></a>
-  </footer>
+  <p class="back"><a href="../index.html#publications">← All publications</a></p>
+
 </main>
+
+<footer class="site-footer">
+  <span>Dan Parii © 2026</span>
+  <nav aria-label="Elsewhere">
+    <a href="https://github.com/pariidanDKE">GitHub</a>
+    <a href="https://www.linkedin.com/in/danparii27">LinkedIn</a>
+  </nav>
+</footer>
+
 </body>
 </html>

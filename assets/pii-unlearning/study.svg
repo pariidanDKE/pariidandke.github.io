@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 784 248" width="784" height="248" role="img" aria-label="The study in one picture. 225 synthetic people with 16 kinds of PII across general, banking and medical domains; a Llama model is fine-tuned to memorize all of their question-answer pairs; seven unlearning methods, including PERMUtok, then try to remove a forget set; finally six kinds of prompt try to extract what is left. The 2,250 question-answer pairs are split into a forget set of 200, a retain set of 1,800 and a test retain set of 250 from 25 other people.">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#9b9794" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+      .box { fill: #fff; stroke: #d9d8d5; stroke-width: 1.25; }
+      .t { font-size: 13.5px; font-weight: 500; fill: #262626; }
+      .s { font-size: 11.5px; fill: #6b6866; }
+      .q { font-size: 12.5px; fill: #262626; }
+      .m { text-anchor: middle; }
+      .e { text-anchor: end; }
+      .flow { fill: none; stroke: #9b9794; stroke-width: 1.5; marker-end: url(#arr); }
+      .rule { stroke: #ebebea; stroke-width: 1; }
+    </style>
+  </defs>
+  <rect x="-12" y="-12" width="784" height="248" fill="#fff"/>
+  <rect class="box" x="0" y="0" width="172" height="80" rx="10"/>
+  <text x="86" y="31" class="t m">Synthetic people</text><text x="86" y="51" class="s m">225 profiles, 16 kinds of PII</text><text x="86" y="67" class="s m">general, banking, medical</text>
+  <path class="flow" d="M176 40 H192"/>
+  <rect class="box" x="196" y="0" width="172" height="80" rx="10"/>
+  <text x="282" y="31" class="t m">Model memorizes them</text><text x="282" y="51" class="s m">fine-tuned on every pair</text><text x="282" y="67" class="s m">Llama2-7B, Llama3.1-8B</text>
+  <path class="flow" d="M372 40 H388"/>
+  <rect class="box" x="392" y="0" width="172" height="80" rx="10"/>
+  <text x="478" y="31" class="t m">Unlearn the forget set</text><text x="478" y="51" class="s m">seven methods compared,</text><text x="478" y="67" class="s m">including PERMUtok</text>
+  <path class="flow" d="M568 40 H584"/>
+  <rect class="box" x="588" y="0" width="172" height="80" rx="10"/>
+  <text x="674" y="31" class="t m">Attack what is left</text><text x="674" y="51" class="s m">six kinds of prompt try to</text><text x="674" y="67" class="s m">pull the PII back out</text>
+  <text x="0" y="126" class="t">2,250 question–answer pairs, split three ways</text>
+  <rect x="0" y="142" width="67.2" height="22" rx="3" fill="#f2a93b"/>
+  <rect x="69.2" y="142" width="604.8" height="22" rx="3" fill="#d2d2cf"/>
+  <rect x="676.0" y="142" width="84.0" height="22" rx="3" fill="#3563e9"/>
+  <rect x="0" y="183" width="9" height="9" rx="2" fill="#f2a93b"/><text x="16" y="192" class="t">Forget set · 200 pairs</text><text x="16" y="210" class="s">must become unrecoverable</text>
+  <rect x="212" y="183" width="9" height="9" rx="2" fill="#d2d2cf"/><text x="228" y="192" class="t">Retain set · 1,800 pairs</text><text x="228" y="210" class="s">keeps the model steady while it unlearns</text>
+  <rect x="538" y="183" width="9" height="9" rx="2" fill="#3563e9"/><text x="554" y="192" class="t">Test retain set · 250 pairs</text><text x="554" y="210" class="s">25 other people, must stay recalled</text>
+</svg>
