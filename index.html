@@ -67,62 +67,69 @@
 
   <section id="projects">
     <h2>Projects</h2>
+    <h3 class="group">Models <span>training and fine-tuning</span></h3>
     <ul class="rows">
-      <li><a class="row" href="projects/gemma-guide.html">
-        <span class="row-label">Multimodal</span>
-        <span class="row-body">
-          <span class="row-title">Gemma Guide</span>
-          <span class="row-sub">A blind-first navigation assistant that gives Gemma depth and segmentation tools, so it can reason about where things are.</span>
-        </span>
-        <span class="glyph glyph-mini" data-glyph="gemma-guide"></span>
-      </a></li>
       <li><a class="row" href="projects/rollm.html">
-        <span class="row-label">Model training</span>
+        <span class="row-label">Continual pretraining</span>
         <span class="row-body">
           <span class="row-title">RoLLM</span>
           <span class="row-sub">A 1B Llama taught Romanian through continual pretraining, published under OpenLLM-Ro.</span>
         </span>
         <span class="glyph glyph-mini" data-glyph="rollm"></span>
       </a></li>
-      <li><a class="row" href="projects/hermes-curator.html">
-        <span class="row-label">Agents</span>
-        <span class="row-body">
-          <span class="row-title">Hermes Curator</span>
-          <span class="row-sub">A personal YouTube curator: an orchestrator agent, tightly guarded subagents, and a knowledge base that compounds over time.</span>
-        </span>
-        <span class="glyph glyph-mini" data-glyph="hermes-curator"></span>
-      </a></li>
       <li><a class="row" href="projects/tunemap.html">
-        <span class="row-label">Fine-tuning</span>
+        <span class="row-label">LoRA adapter</span>
         <span class="row-body">
           <span class="row-title">TuneMap</span>
           <span class="row-sub">My Apple Music library as a knowledge graph, queried in plain English through a fine-tuned LoRA adapter served with vLLM.</span>
         </span>
         <span class="glyph glyph-mini" data-glyph="tunemap"></span>
       </a></li>
-      <li><a class="row" href="projects/chattrace.html">
-        <span class="row-label">RAG</span>
+    </ul>
+    <h3 class="group">Agents <span>systems built around a model</span></h3>
+    <ul class="rows">
+      <li><a class="row" href="projects/gemma-guide.html">
+        <span class="row-label">Multimodal tool use</span>
         <span class="row-body">
-          <span class="row-title">ChatTrace</span>
-          <span class="row-sub">Question answering over my own chat history, running entirely locally through Ollama.</span>
+          <span class="row-title">Gemma Guide</span>
+          <span class="row-sub">A blind-first navigation assistant that gives Gemma depth and segmentation tools, so it can reason about where things are.</span>
         </span>
-        <span class="glyph glyph-mini" data-glyph="chattrace"></span>
+        <span class="glyph glyph-mini" data-glyph="gemma-guide"></span>
       </a></li>
+      <li><a class="row" href="projects/hermes-curator.html">
+        <span class="row-label">Orchestration</span>
+        <span class="row-body">
+          <span class="row-title">Hermes Curator</span>
+          <span class="row-sub">A personal YouTube curator: an orchestrator agent, tightly guarded subagents, and a knowledge base that compounds over time.</span>
+        </span>
+        <span class="glyph glyph-mini" data-glyph="hermes-curator"></span>
+      </a></li>
+      <li><a class="row" href="projects/job-alert-agent.html">
+        <span class="row-label">Sandboxed pipeline</span>
+        <span class="row-body">
+          <span class="row-title">Job Alert Agent</span>
+          <span class="row-sub">A daily pipeline that reads job-alert emails, fetches the full descriptions, and has an isolated agent rank them against a profile.</span>
+        </span>
+        <span class="glyph glyph-mini" data-glyph="job-alert-agent"></span>
+      </a></li>
+    </ul>
+    <h3 class="group">Retrieval <span>search over my own data</span></h3>
+    <ul class="rows">
       <li><a class="row" href="projects/convo-digest.html">
-        <span class="row-label">Dev tooling</span>
+        <span class="row-label">Claude&nbsp;Code plugin</span>
         <span class="row-body">
           <span class="row-title">Convo Digest</span>
           <span class="row-sub">A Claude Code plugin that turns finished conversations into a searchable recall index.</span>
         </span>
         <span class="glyph glyph-mini" data-glyph="convo-digest"></span>
       </a></li>
-      <li><a class="row" href="projects/job-alert-agent.html">
-        <span class="row-label">Dev tooling</span>
+      <li><a class="row" href="projects/chattrace.html">
+        <span class="row-label">Local RAG</span>
         <span class="row-body">
-          <span class="row-title">Job Alert Agent</span>
-          <span class="row-sub">A daily pipeline that reads job-alert emails, fetches the full descriptions, and has an isolated agent rank them against a profile.</span>
+          <span class="row-title">ChatTrace</span>
+          <span class="row-sub">Question answering over my own chat history, running entirely locally through Ollama.</span>
         </span>
-        <span class="glyph glyph-mini" data-glyph="job-alert-agent"></span>
+        <span class="glyph glyph-mini" data-glyph="chattrace"></span>
       </a></li>
     </ul>
   </section>

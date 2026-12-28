@@ -207,6 +207,19 @@ h2 {
 .post-head + * { margin-top: 48px; }
 
 /* ---------- lists of work (home) ---------- */
+/* a group heading inside a list of work */
+.group {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  margin: 36px 0 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+h2 + .group { margin-top: 20px; }
+.group span { font-weight: 400; color: var(--muted); margin-left: 8px; }
 .rows {
   list-style: none;
   margin: 0;
@@ -230,6 +243,7 @@ h2 {
   line-height: 1.4;
   color: var(--muted);
   padding-top: 2px;
+  text-wrap: balance;
 }
 .row-label small {
   display: block;
