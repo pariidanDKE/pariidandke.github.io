@@ -203,6 +203,14 @@ h2 {
   text-decoration: none;
 }
 .pill:hover { background: var(--pill-hover); color: #000; }
+/* home: quiet links under the name */
+.intro .pills { margin-top: 16px; gap: 6px; }
+.intro .pill {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 4px 12px;
+}
+.intro .pill:hover { color: #000; }
 
 .post-head + * { margin-top: 48px; }
 
@@ -420,13 +428,32 @@ figure.diagram img { border-radius: 0; box-shadow: none; }
 @keyframes nn-draw { to { stroke-dashoffset: 0; } }
 
 /* ---------- about ---------- */
+/* the photo is tall; show a 4:5 crop around the face */
 .portrait {
-  float: right;
-  width: 190px;
-  margin: 6px 0 20px 32px;
+  display: block;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 28%;
   border-radius: 8px;
 }
-.prose::after { content: ""; display: block; clear: both; }
+
+/* the photo sits beside the introduction (home and about) */
+.bio {
+  display: grid;
+  grid-template-columns: 1fr 168px;
+  gap: 36px;
+  align-items: start;
+}
+.bio::after { content: none; }
+.bio + p { margin-top: 1.5em; }
+.nb { white-space: nowrap; }
+.bio .portrait {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  margin: 6px 0 0;
+}
 
 .entries {
   list-style: none;
@@ -458,6 +485,13 @@ figure.diagram img { border-radius: 0; box-shadow: none; }
   margin-top: 3px;
 }
 .entry p { margin: 10px 0 0; }
+
+.note {
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
 
 /* ---------- back link + footer ---------- */
 .back {
@@ -501,7 +535,8 @@ figure.diagram img { border-radius: 0; box-shadow: none; }
   .row-label, .entry-when { font-size: 13px; padding-top: 0; }
   .row-label small { display: inline; margin: 0; }
   .row-label small::before { content: " · "; }
-  .portrait { float: none; display: block; width: 150px; margin: 0 auto 28px; }
+  .bio { display: block; }
+  .bio .portrait { width: 132px; margin: 0 auto 28px; }
   .figure-pair { gap: 14px; }
   /* diagrams keep their text readable on phones by scrolling sideways */
   figure.diagram { overflow-x: auto; -webkit-overflow-scrolling: touch; }
